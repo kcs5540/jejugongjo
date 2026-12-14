@@ -50,8 +50,8 @@ const SECTORS: Record<SectorKey, SectorDetail> = {
     headline: "어르신과 이용자가 365일 따뜻한 복지시설 맞춤 시공",
     description:
       "사회복지시설은 시설 유형과 공고 기준에 따라 별도의 보조금 지원 트랙이 적용됩니다. (주)제주공조의 32년 공공·교육·복지시설 시공 경험을 바탕으로 서류 안내부터 안전한 설비 구축까지 지원합니다.",
-    image: "/images/sector_welfare_facility.jpg",
-    imageAlt: "제주 지역 사회복지시설 및 요양원 외관과 히트펌프 설비",
+    image: "/images/hq_welfare_facility.jpg",
+    imageAlt: "제주 돌담과 무장애 경사로가 있는 사회복지시설·경로당 히트펌프 설비",
     highlights: [
       "사회복지시설 전용 보조금 기준 및 구비 절차 맞춤 상담",
       "24시간 끊김 없는 안정적 난방·급탕과 저소음 운전 환경",
