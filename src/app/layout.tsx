@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     images: [
       {
-        url: "/images/hero_jeju_heatpump.jpg",
+        url: "/images/hq_hero_bg.jpg",
         width: 1200,
         height: 675,
         alt: "(주)제주공조 LG전자 공식시스템전문점 제주 히트펌프 시공",

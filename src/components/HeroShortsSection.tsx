@@ -30,8 +30,8 @@ const SHORTS_SLIDES: ShortsSlide[] = [
     badge: "단독주택 70% 지원",
     title: "등유·LPG 보일러 대신\n정부지원 980만 원으로 교체",
     subtitle: "자부담 420만 원 · 신한카드 12개월 무이자 · 태양광 없어도 신청 가능",
-    image: "/images/shorts_residential.jpg",
-    alt: "제주 돌담 주택 외벽에 깔끔하게 설치된 LG 화이트 히트펌프 실외기",
+    image: "/images/hq_shorts_1.jpg",
+    alt: "제주 현무암 돌담 주택 외벽에 깔끔하게 설치된 다크차콜 LG 스타일 히트펌프 실외기",
   },
   {
     id: 2,
@@ -86,7 +86,7 @@ export function HeroShortsSection({
       className="relative overflow-hidden bg-[hsl(218,68%,13%)] text-white"
     >
       <Image
-        src="/images/hero_jeju_heatpump.jpg"
+        src="/images/hq_hero_bg.jpg"
         alt=""
         fill
         priority
