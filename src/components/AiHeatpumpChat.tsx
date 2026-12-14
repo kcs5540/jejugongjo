@@ -202,16 +202,16 @@ export function AiHeatpumpChat() {
           <a
             href={SITE_CONFIG.contact.phoneHref}
             aria-label={`${SITE_CONFIG.company.name} 본사 상담 전화 ${SITE_CONFIG.contact.phoneDisplay}`}
-            className="btn-premium flex w-[156px] items-center justify-center gap-1.5 rounded-full bg-accent px-3.5 py-2.5 text-xs font-extrabold whitespace-nowrap text-white shadow-xl shadow-accent/30 hover:opacity-95 sm:hidden"
+            className="btn-premium flex w-[156px] items-center justify-center gap-1.5 rounded-full bg-accent px-3.5 py-2.5 text-xs font-extrabold whitespace-nowrap text-white shadow-xl shadow-accent/30 hover:opacity-95 sm:w-[178px] sm:gap-2 sm:px-5 sm:py-3.5 sm:text-sm"
           >
-            <PhoneCall className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <PhoneCall className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
             <span>{SITE_CONFIG.contact.phoneDisplay}</span>
           </a>
           <button
             type="button"
             onClick={() => setIsOpen(true)}
             aria-label="24시 AI 히트펌프 안내 챗봇 열기"
-            className="btn-premium flex w-[156px] items-center justify-center gap-1.5 rounded-full bg-primary px-3.5 py-2.5 text-xs font-bold whitespace-nowrap text-white shadow-xl shadow-primary/30 hover:opacity-95 sm:w-auto sm:gap-2 sm:px-5 sm:py-3.5 sm:text-sm"
+            className="btn-premium flex w-[156px] items-center justify-center gap-1.5 rounded-full bg-primary px-3.5 py-2.5 text-xs font-bold whitespace-nowrap text-white shadow-xl shadow-primary/30 hover:opacity-95 sm:w-[178px] sm:gap-2 sm:px-5 sm:py-3.5 sm:text-sm"
           >
             <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#ff859d] sm:h-5 sm:w-5" aria-hidden="true" />
             <span>24시 AI 상담</span>
