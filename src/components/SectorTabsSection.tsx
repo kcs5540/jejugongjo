@@ -33,8 +33,8 @@ const SECTORS: Record<SectorKey, SectorDetail> = {
     headline: "1대당 최대 980만 원(70%) 지원, 자부담 420만 원 12개월 무이자",
     description:
       "제주 도내 등유·LPG·가스 보일러를 사용하는 단독주택(소유자 또는 세대주)이 대상입니다. 2026.10.29 개정 지침에 따라 태양광이 없어도 신청 가능하며, 주택당 최대 2대까지 선착순 지원됩니다.",
-    image: "/images/hero_jeju_heatpump.jpg",
-    imageAlt: "제주 돌담 단독주택에 설치된 LG 히트펌프 전경",
+    image: "/images/hq_therma_v_official.jpg",
+    imageAlt: "LG전자 제주공조 제주 난방전기화 지원사업 상반기 1위 LG Therma V 히트펌프 보일러",
     highlights: [
       "제품 사양: LG 일체형 시스템보일러(12·14·16kW) + 축열조(300~500L) · 기본 2년/압축기 4년 무상",
       "전용 5kW 계량기 신설: 월 기본료 30,800원 + 겨울철 119.0원/kWh (주택용 누진제 미적용)",
