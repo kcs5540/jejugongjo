@@ -55,10 +55,10 @@ export default function HomePage() {
       <a
         href={SITE_CONFIG.contact.phoneHref}
         aria-label={`${SITE_CONFIG.company.name} 본사 상담 전화 ${SITE_CONFIG.contact.phoneDisplay}`}
-        className="btn-premium fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-3 text-xs font-extrabold text-white shadow-xl shadow-accent/30 hover:opacity-95 sm:hidden"
+        className="btn-premium fixed bottom-3.5 left-3 z-40 inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-2.5 text-xs font-extrabold whitespace-nowrap text-white shadow-xl shadow-accent/30 hover:opacity-95 sm:hidden"
       >
-        <PhoneCall className="h-4 w-4" aria-hidden="true" />
-        <span>본사 상담 {SITE_CONFIG.contact.phoneDisplay}</span>
+        <PhoneCall className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <span>{SITE_CONFIG.contact.phoneDisplay}</span>
       </a>
       <AiHeatpumpChat />
     </div>

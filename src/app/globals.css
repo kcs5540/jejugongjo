@@ -34,6 +34,8 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -41,6 +43,7 @@ body {
   color: hsl(var(--foreground));
   font-family: var(--font-noto-sans-kr), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   line-height: 1.6;
+  word-break: keep-all;
   -webkit-font-smoothing: antialiased;
 }
 

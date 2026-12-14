@@ -55,8 +55,8 @@ const SHORTS_SLIDES: ShortsSlide[] = [
 
 const HERO_METRICS = [
   { value: "980만 원", label: "정부지원 (국비+도비 70%)" },
-  { value: "420만 원", label: "고객 자부담 (12개월 무이자)" },
-  { value: "최대 2대", label: "단독주택 지원 (태양광 무관)" },
+  { value: "420만 원", label: "자부담 (12개월 무이자)" },
+  { value: "최대 2대", label: "단독주택 (태양광 무관)" },
   { value: "선착순", label: "심사 없이 접수 순서대로" },
 ];
 
@@ -124,7 +124,7 @@ export function HeroShortsSection({
             </div>
           </div>
 
-          <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
+          <h1 className="mt-4 text-[1.65rem] font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
             제주 난방전기화 지원사업,
             <br />
             <span className="text-gradient-gold">최대 980만 원(70%) 지원</span>
