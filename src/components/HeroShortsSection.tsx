@@ -188,10 +188,10 @@ export function HeroShortsSection({
                 priority={idx === 0}
                 sizes="(max-width: 768px) 320px, 330px"
                 aria-hidden={idx !== activeIndex}
-                className={`object-cover transition-all duration-700 ease-out ${
+                className={`object-cover transition-all duration-[1400ms] ease-in-out ${
                   idx === activeIndex
-                    ? "scale-100 opacity-100"
-                    : "pointer-events-none scale-105 opacity-0"
+                    ? "scale-[1.03] opacity-100"
+                    : "pointer-events-none scale-100 opacity-0"
                 }`}
               />
             ))}
