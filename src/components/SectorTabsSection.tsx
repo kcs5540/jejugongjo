@@ -149,18 +149,26 @@ export function SectorTabsSection({
         role="tabpanel"
         className="hover-elevate mt-8 grid overflow-hidden rounded-3xl border border-border bg-card shadow-sm md:grid-cols-12"
       >
-        <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted md:col-span-5 md:aspect-auto md:h-[420px]">
+        <div
+          className={`relative aspect-square w-full overflow-hidden md:col-span-5 md:aspect-auto md:h-[420px] ${
+            selectedSector === "residential" ? "bg-[#f8f8f6]" : "bg-muted"
+          }`}
+        >
           <Image
             src={active.image}
             alt={active.imageAlt}
             fill
             sizes="(max-width: 768px) 100vw, 480px"
             loading="lazy"
-            className="object-cover"
+            className={
+              selectedSector === "residential" ? "object-contain p-1" : "object-cover"
+            }
           />
-          <div className="absolute top-3 left-3 rounded-full bg-primary/90 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">
-            {active.badge}
-          </div>
+          {selectedSector !== "residential" && (
+            <div className="absolute top-3 left-3 rounded-full bg-primary/90 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">
+              {active.badge}
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col justify-between p-6 sm:p-8 md:col-span-7">
