@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, PhoneCall, Send, ShieldCheck } from "lucide-react";
+import { CheckCircle2, ExternalLink, PhoneCall, Send, ShieldCheck } from "lucide-react";
 import { SITE_CONFIG, type SectorKey } from "@/config/siteConfig";
 
 interface ConsultFormSectionProps {
@@ -79,27 +79,46 @@ export function ConsultFormSection({
             자부담 12개월 무이자 조건까지 한 번에 안내해 드립니다.
           </p>
 
-          <a
-            href={SITE_CONFIG.contact.phoneHref}
-            className="btn-premium mt-5 flex flex-col items-start justify-between gap-3 rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm hover:bg-white/15 sm:flex-row sm:items-center"
-          >
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent text-white shadow-md">
-                <PhoneCall className="h-5 w-5" aria-hidden="true" />
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <a
+              href={SITE_CONFIG.contact.phoneHref}
+              className="btn-premium flex items-center justify-between gap-3 rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm hover:bg-white/15"
+            >
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-white shadow-md">
+                  <PhoneCall className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="text-[11px] font-semibold text-white/75">
+                    {SITE_CONFIG.company.name} 본사 대표전화
+                  </p>
+                  <p className="text-lg font-extrabold tracking-tight text-white">
+                    {SITE_CONFIG.contact.phoneDisplay}
+                  </p>
+                </div>
               </div>
+              <span className="rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-extrabold text-primary">
+                전화 연결 →
+              </span>
+            </a>
+
+            <a
+              href={SITE_CONFIG.contact.lgPreSurveyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-premium flex items-center justify-between gap-3 rounded-2xl border border-amber-300/35 bg-amber-400/15 p-4 backdrop-blur-sm hover:bg-amber-400/25"
+            >
               <div>
-                <p className="text-xs font-semibold text-white/75">
-                  {SITE_CONFIG.company.name} 본사 대표전화
+                <p className="text-[11px] font-semibold text-amber-200">
+                  LG전자 공식 온라인 접수 (QR 연동)
                 </p>
-                <p className="text-lg font-extrabold tracking-tight text-white sm:text-xl">
-                  {SITE_CONFIG.contact.phoneDisplay}
+                <p className="text-sm font-extrabold text-white">
+                  도움받은 전문점 → &lsquo;제주공조&rsquo; 선택 필수
                 </p>
               </div>
-            </div>
-            <span className="inline-flex w-full items-center justify-center rounded-xl bg-white px-4 py-2.5 text-xs font-extrabold text-primary shadow-sm sm:w-auto sm:text-sm">
-              터치 시 바로 전화 연결 →
-            </span>
-          </a>
+              <ExternalLink className="h-4 w-4 shrink-0 text-amber-200" aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
         <div className="p-6 sm:p-10">
