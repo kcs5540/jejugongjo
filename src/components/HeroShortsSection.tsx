@@ -179,14 +179,22 @@ export function HeroShortsSection({
         {/* Right: 9:16 Interactive Shorts Player */}
         <div className="mx-auto w-full max-w-[320px] md:col-span-5 md:max-w-[330px]">
           <div className="relative aspect-[9/16] w-full overflow-hidden rounded-3xl border border-white/20 bg-slate-950 shadow-2xl">
-            <Image
-              src={currentSlide.image}
-              alt={currentSlide.alt}
-              fill
-              priority
-              sizes="(max-width: 768px) 320px, 330px"
-              className="object-cover transition-opacity duration-500"
-            />
+            {SHORTS_SLIDES.map((slide, idx) => (
+              <Image
+                key={slide.id}
+                src={slide.image}
+                alt={slide.alt}
+                fill
+                priority={idx === 0}
+                sizes="(max-width: 768px) 320px, 330px"
+                aria-hidden={idx !== activeIndex}
+                className={`object-cover transition-all duration-700 ease-out ${
+                  idx === activeIndex
+                    ? "scale-100 opacity-100"
+                    : "pointer-events-none scale-105 opacity-0"
+                }`}
+              />
+            ))}
 
             <div
               className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/65 via-transparent to-black/90"
@@ -240,7 +248,7 @@ export function HeroShortsSection({
             </div>
 
             {/* Bottom Shorts Caption + Direct Action */}
-            <div className="absolute right-4 bottom-4 left-4 z-10">
+            <div key={currentSlide.id} className="animate-shorts-caption absolute right-4 bottom-4 left-4 z-10">
               <p className="whitespace-pre-line text-lg font-extrabold leading-snug text-white drop-shadow">
                 {currentSlide.title}
               </p>
