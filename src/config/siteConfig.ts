@@ -1,0 +1,53 @@
+export type SectorKey = "residential" | "welfare" | "commercial";
+
+export const SITE_CONFIG = {
+  company: {
+    name: "(주)제주공조",
+    foundedYear: 1995,
+    yearsInBusiness: 32,
+    annualRevenue: "70억 규모",
+    staffCount: "15명",
+    certification: "LG전자 공식시스템전문점",
+    constructionLicense: "건설업 등록 전문시공기업",
+    awardBadge: "제주 히트펌프 보급사업 상반기 1위",
+    awardDetail: "LG전자 450가구 수주 컨소시엄",
+    teamName: "본사 공식 히트펌프 사업부",
+    ceoName: "박혜영",
+    operationsLead: "변재원",
+    businessNumber: "616-81-14666",
+    ecommerceNumber: "2023-제주오라-0026",
+    address: "제주특별자치도 제주시 연삼로 92 (JIBS방송국 맞은편)",
+    fax: "064-745-9990",
+    email: "jj1995@hanmail.net",
+  },
+  contact: {
+    label: "본사 대표전화",
+    phoneDisplay: "064-745-9977",
+    phoneHref: "tel:0647459977",
+    mobileDisplay: "010-9040-3493",
+    mobileHref: "tel:01090403493",
+    kakaoChannelName: "LG전자 공식시스템전문점(주)제주공조",
+    lgPreSurveyUrl: "https://b2bmkt.lge.co.kr/LP=17440",
+    officialBlogUrl: "https://blog.naver.com/benji9999/224515148558",
+  },
+  policy2026: {
+    totalCap: "1,400만 원",
+    govSupport: "980만 원",
+    govSupportRate: "70%",
+    selfPay: "420만 원",
+    selfPayRate: "30%",
+    installment: "신한카드 12개월 무이자",
+    maxUnits: "주택당 최대 2대",
+    selectionRule: "선착순 (심사 없이 접수순)",
+    meterBaseFee: "월 30,800원 (6,160원 × 5kW)",
+    meterUsageFee: "겨울철 119.0원/kWh",
+    productSpec: "LG 일체형 시스템보일러 (12·14·16kW) + 축열조(300~500L)",
+    warranty: "기본 2년 / 압축기 4년 무상",
+  },
+  seo: {
+    title: "(주)제주공조 본사 공식 | LG전자 히트펌프 보급사업 · 70% 정부지원 안내",
+    description:
+      "1995년 설립 32년차 LG전자 공식시스템전문점 (주)제주공조 본사 공식 히트펌프 안내. 제주 난방전기화 지원사업 최대 980만 원 지원(자부담 420만 원·12개월 무이자), 전용계량기 누진제 미적용, 무료 현장 실사 상담 064-745-9977.",
+    url: "https://lgjeju.com",
+  },
+} as const;

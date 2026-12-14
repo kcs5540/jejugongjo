@@ -1,0 +1,116 @@
+import { ExternalLink, MessageSquare, Phone } from "lucide-react";
+import { SITE_CONFIG } from "@/config/siteConfig";
+
+export function Footer() {
+  return (
+    <footer className="mt-auto border-t border-border bg-[hsl(218,55%,11%)] text-white/80">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-lg font-extrabold text-white">
+                {SITE_CONFIG.company.name}
+              </span>
+              <span className="rounded-md bg-white/10 px-2.5 py-0.5 text-xs font-semibold text-[#ff859d]">
+                {SITE_CONFIG.company.foundedYear}년 설립 {SITE_CONFIG.company.yearsInBusiness}년차 ·{" "}
+                {SITE_CONFIG.company.certification}
+              </span>
+            </div>
+
+            <dl className="mt-4 space-y-1.5 text-xs leading-relaxed text-white/70 sm:text-sm">
+              <div className="flex flex-wrap gap-x-4 gap-y-1">
+                <div>
+                  <dt className="inline font-semibold text-white/90">상호: </dt>
+                  <dd className="inline">{SITE_CONFIG.company.name}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-semibold text-white/90">대표이사: </dt>
+                  <dd className="inline">{SITE_CONFIG.company.ceoName}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-semibold text-white/90">개인정보관리자: </dt>
+                  <dd className="inline">{SITE_CONFIG.company.operationsLead}</dd>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-x-4 gap-y-1">
+                <div>
+                  <dt className="inline font-semibold text-white/90">사업자등록번호: </dt>
+                  <dd className="inline">{SITE_CONFIG.company.businessNumber}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-semibold text-white/90">통신판매업신고: </dt>
+                  <dd className="inline">{SITE_CONFIG.company.ecommerceNumber}</dd>
+                </div>
+              </div>
+              <div>
+                <dt className="inline font-semibold text-white/90">사업장 주소: </dt>
+                <dd className="inline">{SITE_CONFIG.company.address}</dd>
+              </div>
+              <div className="flex flex-wrap gap-x-4 gap-y-1">
+                <div>
+                  <dt className="inline font-semibold text-white/90">본사 대표전화: </dt>
+                  <dd className="inline font-bold text-white">
+                    {SITE_CONFIG.contact.phoneDisplay}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="inline font-semibold text-white/90">팩스: </dt>
+                  <dd className="inline">{SITE_CONFIG.company.fax}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-semibold text-white/90">이메일: </dt>
+                  <dd className="inline">{SITE_CONFIG.company.email}</dd>
+                </div>
+              </div>
+            </dl>
+          </div>
+
+          <div className="space-y-3 md:max-w-xs">
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-xs leading-relaxed text-white/75">
+              <p className="font-bold text-white">본사 공식 상담 &amp; 채널 안내</p>
+              <p className="mt-1">
+                카카오톡 채널{" "}
+                <strong className="text-white">
+                  &lsquo;{SITE_CONFIG.contact.kakaoChannelName}&rsquo;
+                </strong>{" "}
+                및 본사 대표전화로 접수하시면 전문 시공팀이 직접 안내해 드립니다.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <a
+                  href={SITE_CONFIG.contact.phoneHref}
+                  className="inline-flex items-center gap-1 rounded-lg bg-accent px-3 py-1.5 text-[11px] font-bold text-white hover:opacity-95"
+                >
+                  <Phone className="h-3 w-3" aria-hidden="true" />
+                  <span>{SITE_CONFIG.contact.phoneDisplay}</span>
+                </a>
+                <a
+                  href={SITE_CONFIG.contact.lgPreSurveyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-white/20"
+                >
+                  <span>LG 사전답사 신청</span>
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+                <a
+                  href={SITE_CONFIG.contact.officialBlogUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-white/20"
+                >
+                  <MessageSquare className="h-3 w-3" aria-hidden="true" />
+                  <span>공식 블로그</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8 border-t border-white/10 pt-5 text-center text-xs text-white/50 sm:text-left">
+          © {SITE_CONFIG.company.foundedYear}–2026 {SITE_CONFIG.company.name}. All rights
+          reserved. · 본 사이트의 지원 조건·물량·일정은 제주특별자치도 최신 공고 기준이 우선합니다.
+        </div>
+      </div>
+    </footer>
+  );
+}

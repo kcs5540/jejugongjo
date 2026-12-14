@@ -1,0 +1,76 @@
+import type { Metadata } from "next";
+import { Noto_Sans_KR } from "next/font/google";
+import { SITE_CONFIG } from "@/config/siteConfig";
+import "./globals.css";
+
+const notoSansKr = Noto_Sans_KR({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-noto-sans-kr",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_CONFIG.seo.url),
+  title: SITE_CONFIG.seo.title,
+  description: SITE_CONFIG.seo.description,
+  keywords: [
+    "제주공조",
+    "(주)제주공조",
+    "제주 히트펌프",
+    "제주 난방전기화 지원사업",
+    "LG전자 공식시스템전문점",
+    "LG Therma V 히트펌프",
+    "제주 히트펌프 보조금 980만원",
+    "제주 단독주택 히트펌프",
+    "제주 숙박업소 히트펌프",
+  ],
+  openGraph: {
+    title: SITE_CONFIG.seo.title,
+    description: SITE_CONFIG.seo.description,
+    type: "website",
+    locale: "ko_KR",
+    images: [
+      {
+        url: "/images/hero_jeju_heatpump.jpg",
+        width: 1200,
+        height: 675,
+        alt: "(주)제주공조 LG전자 공식시스템전문점 제주 히트펌프 시공",
+      },
+    ],
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: SITE_CONFIG.company.name,
+    description: SITE_CONFIG.seo.description,
+    foundingDate: `${SITE_CONFIG.company.foundedYear}-05-01`,
+    telephone: SITE_CONFIG.contact.phoneDisplay,
+    email: SITE_CONFIG.company.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "제주시 연삼로 92",
+      addressRegion: "제주특별자치도",
+      addressCountry: "KR",
+    },
+  };
+
+  return (
+    <html lang="ko" className={`${notoSansKr.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col bg-background text-foreground">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        {children}
+      </body>
+    </html>
+  );
+}
