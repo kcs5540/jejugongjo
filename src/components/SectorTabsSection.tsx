@@ -67,8 +67,8 @@ const SECTORS: Record<SectorKey, SectorDetail> = {
     headline: "객실 온수·난방 고정비를 줄여 수익성을 높이는 상업용 솔루션",
     description:
       "온수 사용량이 많은 제주 호텔·모텔·펜션 등 숙박업소와 소상공인 사업장을 위해 다중 히트펌프 조합 및 축열조 연동 설계를 제공합니다. 소상공인 지원사업 등 초기 투자 부담을 낮추는 방안을 함께 검토해 드립니다.",
-    image: "/images/shorts_hospitality.jpg",
-    imageAlt: "제주 해안가 호텔·펜션 숙박업소 히트펌프 시스템",
+    image: "/images/hq_shorts_3.jpg",
+    imageAlt: "제주 해안가 호텔·펜션 숙박업소 상업용 다중 히트펌프 시스템",
     highlights: [
       "성수기 동시 온수 사용에도 흔들림 없는 대용량 급탕 설계",
       "객실 수·보일러실 공간에 맞춘 모듈형 고효율 LG 시스템 제안",

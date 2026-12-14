@@ -39,8 +39,8 @@ const SHORTS_SLIDES: ShortsSlide[] = [
     badge: "누진제 걱정 ZERO",
     title: "전용 5kW 계량기 신설\n겨울철 119원/kWh 적용",
     subtitle: "집 전기와 분리 계산되어 주택용 전기요금 누진 구간이 오르지 않습니다",
-    image: "/images/shorts_interior.jpg",
-    alt: "히트펌프 난방으로 따뜻하고 쾌적한 제주 주택 실내 거실",
+    image: "/images/hq_shorts_2.jpg",
+    alt: "히트펌프 바닥난방으로 따뜻하고 쾌적한 제주 주택 실내 거실",
   },
   {
     id: 3,
@@ -48,8 +48,8 @@ const SHORTS_SLIDES: ShortsSlide[] = [
     badge: "소상공인 · 숙박업소",
     title: "호텔·모텔·펜션 온수비\n32년 제주공조 대용량 설계",
     subtitle: "1995년 설립 LG전자 공식시스템전문점 본사 직접 상담 064-745-9977",
-    image: "/images/shorts_hospitality.jpg",
-    alt: "제주 해안가 부티크 펜션 및 소형 호텔에 설치된 상업용 히트펌프",
+    image: "/images/hq_shorts_3.jpg",
+    alt: "제주 해안가 부티크 펜션 및 소형 호텔에 설치된 상업용 다중 히트펌프",
   },
 ];
 
