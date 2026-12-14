@@ -5,11 +5,10 @@ import {
   Building2,
   Check,
   ChevronRight,
-  ExternalLink,
   HeartHandshake,
   Home,
 } from "lucide-react";
-import { SITE_CONFIG, type SectorKey } from "@/config/siteConfig";
+import { type SectorKey } from "@/config/siteConfig";
 
 interface SectorDetail {
   key: SectorKey;
@@ -199,27 +198,14 @@ export function SectorTabsSection({
             <p className="text-xs font-medium text-muted-foreground">
               ※ {active.checkPoint}
             </p>
-            <div className="flex shrink-0 flex-wrap gap-2">
-              {selectedSector === "residential" && (
-                <a
-                  href={SITE_CONFIG.contact.lgPreSurveyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-premium inline-flex items-center justify-center gap-1 rounded-xl border border-primary/20 bg-white px-3.5 py-3 text-xs font-bold text-primary hover:bg-muted"
-                >
-                  <span>LG 온라인 사전답사</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              )}
-              <button
-                type="button"
-                onClick={() => onRequestConsult(active.key)}
-                className="btn-premium inline-flex items-center justify-center gap-1.5 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-white shadow-sm hover:opacity-95"
-              >
-                <span>{active.shortLabel} 무료 실사 신청</span>
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => onRequestConsult(active.key)}
+              className="btn-premium inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-white shadow-sm hover:opacity-95"
+            >
+              <span>{active.shortLabel} 무료 실사 신청</span>
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </button>
           </div>
         </div>
       </div>

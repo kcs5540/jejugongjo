@@ -1,4 +1,4 @@
-import { ExternalLink, MessageSquare, Phone } from "lucide-react";
+import { MessageSquare, Phone } from "lucide-react";
 import { SITE_CONFIG } from "@/config/siteConfig";
 
 export function Footer() {
@@ -82,15 +82,6 @@ export function Footer() {
                 >
                   <Phone className="h-3 w-3" aria-hidden="true" />
                   <span>{SITE_CONFIG.contact.phoneDisplay}</span>
-                </a>
-                <a
-                  href={SITE_CONFIG.contact.lgPreSurveyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-white/20"
-                >
-                  <span>LG 사전답사 신청</span>
-                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
                 <a
                   href={SITE_CONFIG.contact.officialBlogUrl}
