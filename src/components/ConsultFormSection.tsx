@@ -254,7 +254,7 @@ export function ConsultFormSection({
                 className="btn-premium inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-accent px-6 py-4 text-base font-extrabold text-white shadow-lg shadow-accent/25 hover:opacity-95"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
-                <span>전화번호 남기고 무료 실사 신청하기</span>
+                <span>무료 현장 실사 신청하기</span>
               </button>
 
               <p className="text-center text-xs text-muted-foreground">
