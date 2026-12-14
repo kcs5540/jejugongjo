@@ -248,13 +248,15 @@ export function HeroShortsSection({
             </div>
 
             {/* Bottom Shorts Caption + Direct Action */}
-            <div key={currentSlide.id} className="animate-shorts-caption absolute right-4 bottom-4 left-4 z-10">
-              <p className="whitespace-pre-line text-lg font-extrabold leading-snug text-white drop-shadow">
-                {currentSlide.title}
-              </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-white/85">
-                {currentSlide.subtitle}
-              </p>
+            <div className="absolute right-4 bottom-4 left-4 z-10">
+              <div key={currentSlide.id} className="animate-shorts-caption">
+                <p className="whitespace-pre-line text-lg font-extrabold leading-snug text-white drop-shadow">
+                  {currentSlide.title}
+                </p>
+                <p className="mt-1.5 text-xs leading-relaxed text-white/85">
+                  {currentSlide.subtitle}
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={() => onSelectSectorAndScroll(currentSlide.sector)}
