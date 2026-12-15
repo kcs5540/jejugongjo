@@ -211,7 +211,7 @@ export function AiHeatpumpChat() {
             type="button"
             onClick={() => setIsOpen(true)}
             aria-label="24시 AI 히트펌프 안내 챗봇 열기"
-            className="btn-premium flex items-center justify-center gap-1.5 rounded-full bg-primary px-3.5 py-2.5 text-xs font-bold whitespace-nowrap text-white shadow-xl shadow-primary/30 hover:opacity-95 md:w-[178px] md:gap-2 md:px-5 md:py-3.5 md:text-sm"
+            className="btn-premium flex items-center justify-center gap-1.5 rounded-full border border-white/25 bg-primary/75 px-3.5 py-2.5 text-xs font-bold whitespace-nowrap text-white shadow-lg shadow-primary/25 backdrop-blur-md hover:bg-primary/90 md:w-[178px] md:gap-2 md:px-5 md:py-3.5 md:text-sm"
           >
             <MessageCircle className="h-4 w-4 shrink-0 text-amber-300 md:h-5 md:w-5" aria-hidden="true" />
             <span>24시 AI 상담</span>
