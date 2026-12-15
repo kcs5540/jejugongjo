@@ -1,5 +1,37 @@
-import { Phone, ShieldCheck } from "lucide-react";
+import { Phone } from "lucide-react";
 import { SITE_CONFIG } from "@/config/siteConfig";
+
+function LgSymbolMark() {
+  return (
+    <svg
+      viewBox="0 0 40 40"
+      className="h-9 w-9 shrink-0 sm:h-10 sm:w-10"
+      aria-hidden="true"
+    >
+      <circle cx="20" cy="20" r="19" fill="#A50034" />
+      {/* Outer C-arc (G shape) */}
+      <path
+        d="M20 7.5 A12.5 12.5 0 1 0 32.5 20 H22.5"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Vertical L inside */}
+      <path
+        d="M19.5 13.5 V24 H24.5"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Eye dot */}
+      <circle cx="15.2" cy="15.2" r="1.7" fill="#FFFFFF" />
+    </svg>
+  );
+}
 
 export function Header() {
   return (
@@ -8,23 +40,23 @@ export function Header() {
         <a
           href="#top"
           className="group flex items-center gap-2.5"
-          aria-label={`${SITE_CONFIG.company.name} 본사 공식 홈`}
+          aria-label={`${SITE_CONFIG.company.name} LG전자 공식전문점 홈`}
         >
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm sm:h-10 sm:w-10">
-            <ShieldCheck className="h-4 w-4 text-accent sm:h-5 sm:w-5" aria-hidden="true" />
-          </div>
+          <LgSymbolMark />
           <div className="min-w-0 leading-tight">
             <div className="flex items-center gap-1.5">
               <span className="whitespace-nowrap text-sm font-extrabold tracking-tight text-foreground sm:text-base">
                 {SITE_CONFIG.company.name}
               </span>
               <span className="hidden whitespace-nowrap rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary sm:inline-block sm:text-[11px]">
-                {SITE_CONFIG.company.certification}
+                {SITE_CONFIG.company.yearsInBusiness}년차 종합 1위
               </span>
             </div>
-            <p className="truncate text-[11px] font-medium text-muted-foreground sm:text-xs">
-              {SITE_CONFIG.company.foundedYear}년 설립 {SITE_CONFIG.company.yearsInBusiness}년차
-              <span className="hidden sm:inline"> · 2026 제주 난방전기화 종합 1위</span>
+            <p className="truncate text-[11px] font-bold text-[#A50034] sm:text-xs">
+              LG전자 공식전문점
+              <span className="hidden font-medium text-muted-foreground sm:inline">
+                {" "}· {SITE_CONFIG.company.foundedYear}년 설립
+              </span>
             </p>
           </div>
         </a>
