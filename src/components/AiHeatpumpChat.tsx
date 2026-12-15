@@ -11,10 +11,10 @@ interface ChatMessage {
 }
 
 const FAQ_CHIPS = [
-  "태양광 없어도 신청 가능한가요?",
-  "전기요금 누진세 안 오르나요?",
-  "지원금 980만 원·자부담 420만 원 안내",
-  "선정 후 진행 서류·절차 안내",
+  "히트펌프가 뭔가요?",
+  "가온하우스 1,000평 구독·절감 안내",
+  "태양광 없어도 상담 가능한가요?",
+  "자부담 420만 원·12개월 무이자 안내",
 ];
 
 export function AiHeatpumpChat() {
@@ -26,7 +26,7 @@ export function AiHeatpumpChat() {
     {
       id: 1,
       role: "assistant",
-      text: `안녕하세요! ${SITE_CONFIG.company.name} ${SITE_CONFIG.company.teamName} 24시 AI 안내입니다.\n주택용·사회복지시설·소상공인(숙박업소) 히트펌프 보조금이나 무료 실사에 대해 편하게 물어보세요!`,
+      text: `안녕하세요! ${SITE_CONFIG.company.name} ${SITE_CONFIG.company.teamName} 24시 AI 상담입니다.\n주택용·가온하우스(농업용)·소상공인(숙박업소)·사회복지시설 지원사업과 무료 현장 실사에 대해 편하게 물어보세요!`,
     },
   ]);
 
@@ -166,7 +166,7 @@ export function AiHeatpumpChat() {
               onClick={handleJumpToForm}
               className="mt-1 flex w-full items-center justify-center gap-1 rounded-xl bg-accent/10 py-1.5 text-xs font-bold text-accent hover:bg-accent/15"
             >
-              <span>본사 무료 현장 실사 바로 신청하기</span>
+              <span>본사 무료 현장 실사 · 상담 접수하기</span>
               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
