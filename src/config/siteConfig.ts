@@ -1,4 +1,4 @@
-export type SectorKey = "residential" | "welfare" | "commercial";
+export type SectorKey = "residential" | "greenhouse" | "commercial" | "welfare";
 
 export const SITE_CONFIG = {
   company: {
@@ -9,9 +9,9 @@ export const SITE_CONFIG = {
     staffCount: "15명",
     certification: "LG전자 공식시스템전문점",
     constructionLicense: "건설업 등록 전문시공기업",
-    awardBadge: "제주 히트펌프 보급사업 상반기 1위",
-    awardDetail: "LG전자 450가구 수주 컨소시엄",
-    teamName: "본사 공식 히트펌프 사업부",
+    awardBadge: "2026 제주 난방전기화사업 종합 1위",
+    awardDetail: "LG전자 공식 컨소시엄 · 최다 물량 시공",
+    teamName: "본사 공식 히트펌프·가온 사업부",
     ceoName: "박혜영",
     operationsLead: "변재원",
     businessNumber: "616-81-14666",
@@ -30,24 +30,62 @@ export const SITE_CONFIG = {
     lgPreSurveyUrl: "https://b2bmkt.lge.co.kr/LP=17440",
     officialBlogUrl: "https://blog.naver.com/benji9999/224515148558",
   },
-  policy2026: {
+  // 10_제안서_우리집_난방전기화.pdf 기준 (2026 기준 · 2027 공고 확정 시 변동 가능)
+  residential2027: {
     totalCap: "1,400만 원",
-    govSupport: "980만 원",
+    govSupport: "최대 980만 원",
     govSupportRate: "70%",
-    selfPay: "420만 원",
+    selfPay: "최대 420만 원",
     selfPayRate: "30%",
-    installment: "신한카드 12개월 무이자",
+    installmentMonthly: "월 35만 원",
+    installment: "12개월 무이자 (월 35만 원)",
     maxUnits: "주택당 최대 2대",
-    selectionRule: "선착순 (심사 없이 접수순)",
-    meterBaseFee: "월 30,800원 (6,160원 × 5kW)",
-    meterUsageFee: "겨울철 119.0원/kWh",
+    selectionRule: "선착순 마감 (겨울 사전 서류 준비 필수)",
+    copMax: "4.7배",
+    coldPowerRetention: "86%",
+    competitorRetention: "81%",
+    maxWaterTemp: "65℃",
     productSpec: "LG 일체형 시스템보일러 (12·14·16kW) + 축열조(300~500L)",
-    warranty: "기본 2년 / 압축기 4년 무상",
+    warrantyInstall: "시공 품질 무상 3년 (협약 1년의 3배)",
+    warrantyParts: "핵심 부품 무상 4년 (제품 전체 2년)",
+    asResponse: "48시간 내 조치 완료 (3년 평균 1.4일)",
+    jejuEngineers: "제주 A/S 엔지니어 65명 · 설치 전문인력 300명+",
+  },
+  // 11_제안서_우리하우스_가온지원.pdf 기준 (2026.03.24 한국에너지공단 공고 기준)
+  greenhouse2027: {
+    govSupportRate: "70%",
+    maxLimitWithAirWater: "최대 1.5억 원",
+    maxLimitMultiVOnly: "최대 3,000만 원",
+    costPerPyeongOil: 35000,
+    costPerPyeongElec: 22000,
+    costPerPyeongHp: 11000,
+    saving1000PyeongYear: "연 약 2,400만 원",
+    namwonCaseDiff: "연 5,100만 원 차이",
+    namwonOilCost: "7,320만 원",
+    namwonHpCost: "2,235만 원",
+    combo1000BestSupport: "6,067만 원",
+    combo1000BestSelfPay: "3,467만 원",
+    combo1000Payback: "약 1년 5개월",
+    sub10YrMonthly: "약 51만 원",
+    sub10YrOilSavedMonthly: "약 200만 원",
+    sub10YrNetRemainMonthly: "약 149만 원",
+    saltSprayHours: "1만 시간 통과",
+    selectionRule: "점수순 선정 (70점 이상 · 선정 가능성 90% 이상 · 접수 단 2주)",
   },
   seo: {
-    title: "(주)제주공조 본사 공식 | LG전자 히트펌프 보급사업 · 70% 정부지원 안내",
+    title: "(주)제주공조 본사 공식 | 2027 LG 히트펌프 난방전기화 · 가온하우스 지원 상담",
     description:
-      "1995년 설립 32년차 LG전자 공식시스템전문점 (주)제주공조 본사 공식 히트펌프 안내. 제주 난방전기화 지원사업 최대 980만 원 지원(자부담 420만 원·12개월 무이자), 전용계량기 누진제 미적용, 무료 현장 실사 상담 064-745-9977.",
+      "2026 제주 난방전기화 종합 1위 · 32년차 LG전자 공식시스템전문점 (주)제주공조. 주택용 최대 980만 원(월 35만 무이자) 및 농업용 가온하우스·소상공인 최대 1.5억 원(70%) 지원사업 무료 사전 상담 064-745-9977.",
     url: "https://jejugongjo.vercel.app",
+  },
+  // 2단계(내년 종합 홈페이지 확장) 대비 내비게이션/품목 확장 슬롯
+  futureExpansion: {
+    otherProducts: [
+      "LG 휘센 시스템에어컨",
+      "LG 멀티V VRF",
+      "공기열·수열 칠러",
+      "전열교환기(환기)",
+      "빌트인 가전 패키지",
+    ],
   },
 } as const;

@@ -19,9 +19,12 @@ export const metadata: Metadata = {
     "(주)제주공조",
     "제주 히트펌프",
     "제주 난방전기화 지원사업",
+    "제주 가온하우스",
+    "제주 농업용 히트펌프",
+    "감귤하우스 히트펌프",
     "LG전자 공식시스템전문점",
-    "LG Therma V 히트펌프",
-    "제주 히트펌프 보조금 980만원",
+    "LG 일체형 시스템보일러",
+    "소상공인 에너지효율향상 지원사업",
     "제주 단독주택 히트펌프",
     "제주 숙박업소 히트펌프",
   ],
@@ -34,10 +37,10 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     images: [
       {
-        url: "/images/hq_hero_bg.jpg",
+        url: "/images/jeju_house_hp.jpg",
         width: 1408,
         height: 768,
-        alt: "(주)제주공조 LG전자 공식시스템전문점 제주 히트펌프 시공",
+        alt: "(주)제주공조 LG전자 공식시스템전문점 제주 히트펌프 · 가온하우스 시공",
       },
     ],
   },
@@ -45,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_CONFIG.seo.title,
     description: SITE_CONFIG.seo.description,
-    images: ["/images/hq_hero_bg.jpg"],
+    images: ["/images/jeju_house_hp.jpg"],
   },
 };
 
@@ -72,7 +75,7 @@ export default function RootLayout({
 
   return (
     <html lang="ko" className={`${notoSansKr.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-full flex flex-col bg-background text-foreground pb-16 md:pb-0">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

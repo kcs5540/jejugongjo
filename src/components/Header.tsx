@@ -15,16 +15,16 @@ export function Header() {
           </div>
           <div className="min-w-0 leading-tight">
             <div className="flex items-center gap-1.5">
-              <span className="whitespace-nowrap text-sm font-extrabold tracking-tight text-primary sm:text-base">
+              <span className="whitespace-nowrap text-sm font-extrabold tracking-tight text-foreground sm:text-base">
                 {SITE_CONFIG.company.name}
               </span>
-              <span className="hidden whitespace-nowrap rounded-full bg-accent/10 px-2 py-0.5 text-[10px] font-bold text-accent sm:inline-block sm:text-[11px]">
+              <span className="hidden whitespace-nowrap rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary sm:inline-block sm:text-[11px]">
                 {SITE_CONFIG.company.certification}
               </span>
             </div>
             <p className="truncate text-[11px] font-medium text-muted-foreground sm:text-xs">
               {SITE_CONFIG.company.foundedYear}년 설립 {SITE_CONFIG.company.yearsInBusiness}년차
-              <span className="hidden sm:inline"> · 본사 공식 히트펌프</span>
+              <span className="hidden sm:inline"> · 2026 제주 난방전기화 종합 1위</span>
             </p>
           </div>
         </a>
@@ -34,23 +34,23 @@ export function Header() {
             href="#sectors"
             className="hidden whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-foreground/80 transition-colors hover:bg-muted hover:text-primary md:inline-block"
           >
-            3대 지원분야
-          </a>
-          <a
-            href="#process"
-            className="hidden whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-foreground/80 transition-colors hover:bg-muted hover:text-primary md:inline-block"
-          >
-            신청절차·요금
+            4대 지원분야
           </a>
           <a
             href="#calculator"
+            className="hidden whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-foreground/80 transition-colors hover:bg-muted hover:text-primary md:inline-block"
+          >
+            절감·구독 계산기
+          </a>
+          <a
+            href="#process"
             className="hidden whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-foreground/80 transition-colors hover:bg-muted hover:text-primary lg:inline-block"
           >
-            30초 절감체크
+            작동원리·상담절차
           </a>
           <a
             href={SITE_CONFIG.contact.phoneHref}
-            className="btn-premium inline-flex items-center gap-1 whitespace-nowrap rounded-xl border border-primary/15 bg-white px-2.5 py-2 text-xs font-bold text-primary shadow-xs hover:bg-muted sm:gap-1.5 sm:px-3.5 sm:text-sm"
+            className="btn-premium inline-flex items-center gap-1 whitespace-nowrap rounded-xl border border-primary/20 bg-white px-2.5 py-2 text-xs font-bold text-primary shadow-xs hover:bg-muted sm:gap-1.5 sm:px-3.5 sm:text-sm"
           >
             <Phone className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
             <span className="sm:hidden">본사전화</span>
@@ -60,8 +60,8 @@ export function Header() {
             href="#consult-form"
             className="btn-premium inline-flex items-center whitespace-nowrap rounded-xl bg-accent px-2.5 py-2 text-xs font-bold text-accent-foreground shadow-sm hover:opacity-95 sm:px-4 sm:text-sm"
           >
-            <span className="sm:hidden">실사신청</span>
-            <span className="hidden sm:inline">무료 실사신청</span>
+            <span className="sm:hidden">상담접수</span>
+            <span className="hidden sm:inline">무료 상담 접수</span>
           </a>
         </nav>
       </div>
