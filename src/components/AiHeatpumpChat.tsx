@@ -63,7 +63,7 @@ export function AiHeatpumpChat() {
           role: "assistant",
           text:
             data.reply ||
-            "답변을 불러오지 못했습니다. 아래 무료 실사 신청을 이용해 주세요.",
+            "답변을 불러오지 못했습니다. 아래 무료 상담 접수를 이용해 주세요.",
         },
       ]);
     } catch {
@@ -72,7 +72,7 @@ export function AiHeatpumpChat() {
         {
           id: Date.now() + 1,
           role: "assistant",
-          text: `일시적인 연결 지연이 발생했습니다. 본사 대표전화(${SITE_CONFIG.contact.phoneDisplay}) 또는 아래 무료 실사 폼을 이용해 주세요.`,
+          text: `일시적인 연결 지연이 발생했습니다. 본사 대표전화(${SITE_CONFIG.contact.phoneDisplay}) 또는 아래 무료 상담 접수 폼을 이용해 주세요.`,
         },
       ]);
     } finally {
@@ -87,7 +87,7 @@ export function AiHeatpumpChat() {
   };
 
   return (
-    <div className="fixed right-3 bottom-3.5 z-50 sm:right-6 sm:bottom-6">
+    <div className="fixed right-3 bottom-20 z-40 md:right-6 md:bottom-6">
       {isOpen ? (
         <div
           role="dialog"
@@ -95,7 +95,7 @@ export function AiHeatpumpChat() {
           className="flex h-[500px] w-[calc(100vw-2rem)] max-w-[370px] flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-2xl"
         >
           {/* Header */}
-          <div className="flex items-center justify-between bg-[hsl(218,68%,15%)] px-4 py-3.5 text-white">
+          <div className="flex items-center justify-between bg-primary px-4 py-3.5 text-white">
             <div className="flex items-center gap-2.5">
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-white">
                 <Bot className="h-4 w-4" aria-hidden="true" />
@@ -202,18 +202,18 @@ export function AiHeatpumpChat() {
           <a
             href={SITE_CONFIG.contact.phoneHref}
             aria-label={`${SITE_CONFIG.company.name} 본사 상담 전화 ${SITE_CONFIG.contact.phoneDisplay}`}
-            className="btn-premium flex w-[156px] items-center justify-center gap-1.5 rounded-full bg-accent px-3.5 py-2.5 text-xs font-extrabold whitespace-nowrap text-white shadow-xl shadow-accent/30 hover:opacity-95 sm:w-[178px] sm:gap-2 sm:px-5 sm:py-3.5 sm:text-sm"
+            className="btn-premium hidden w-[178px] items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-extrabold whitespace-nowrap text-white shadow-xl shadow-accent/30 hover:opacity-95 md:flex"
           >
-            <PhoneCall className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
+            <PhoneCall className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{SITE_CONFIG.contact.phoneDisplay}</span>
           </a>
           <button
             type="button"
             onClick={() => setIsOpen(true)}
             aria-label="24시 AI 히트펌프 안내 챗봇 열기"
-            className="btn-premium flex w-[156px] items-center justify-center gap-1.5 rounded-full bg-primary px-3.5 py-2.5 text-xs font-bold whitespace-nowrap text-white shadow-xl shadow-primary/30 hover:opacity-95 sm:w-[178px] sm:gap-2 sm:px-5 sm:py-3.5 sm:text-sm"
+            className="btn-premium flex items-center justify-center gap-1.5 rounded-full bg-primary px-3.5 py-2.5 text-xs font-bold whitespace-nowrap text-white shadow-xl shadow-primary/30 hover:opacity-95 md:w-[178px] md:gap-2 md:px-5 md:py-3.5 md:text-sm"
           >
-            <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#ff859d] sm:h-5 sm:w-5" aria-hidden="true" />
+            <MessageCircle className="h-4 w-4 shrink-0 text-amber-300 md:h-5 md:w-5" aria-hidden="true" />
             <span>24시 AI 상담</span>
           </button>
         </div>
