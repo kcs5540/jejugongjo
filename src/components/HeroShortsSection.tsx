@@ -44,7 +44,35 @@ export function HeroShortsSection({
 }: HeroShortsSectionProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [activeScene, setActiveScene] = useState<"house" | "greenhouse">("house");
+  const [activeScene, setActiveScene] = useState<SectorKey>("residential");
+
+  const SCENE_INFO: Record<
+    SectorKey,
+    { badge: string; title: string; sub: string }
+  > = {
+    residential: {
+      badge: "① 주택용 · 일체형 시스템보일러",
+      title: "등유 1드럼 32.3만 원 → 히트펌프 9만 원 (72%↓)",
+      sub: "영하 15℃에도 86% 난방 성능 유지 · 최고 온수 65℃",
+    },
+    greenhouse: {
+      badge: "② 가온하우스 · 멀티V 농업용",
+      title: "하우스 가온비 평당 35,000원 → 11,000원 (70%↓)",
+      sub: "염수분무 1만 시간 통과 · 1,000평 기준 연 2,400만 원 절감",
+    },
+    commercial: {
+      badge: "③ 소상공인·숙박업소 · 70% 지원",
+      title: "업종 제한 없이 최대 1.5억 한도 · 객실 급탕·난방",
+      sub: "호텔·모텔·펜션 대용량 축열조 & 다중 히트펌프 설계",
+    },
+    welfare: {
+      badge: "④ 사회복지시설 · 전용 지원 트랙",
+      title: "경로당·요양원·복지관 365일 따뜻한 무공해 난방",
+      sub: "32년차 건설업 등록 본사 (주)제주공조 책임 시공·사후관리",
+    },
+  };
+
+  const currentScene = SCENE_INFO[activeScene];
 
   const togglePlay = () => {
     const v = videoRef.current;
@@ -157,7 +185,10 @@ export function HeroShortsSection({
                 playsInline
                 onTimeUpdate={(e) => {
                   const t = e.currentTarget.currentTime;
-                  setActiveScene(t < 7.5 ? "house" : "greenhouse");
+                  if (t < 4.0) setActiveScene("residential");
+                  else if (t < 8.0) setActiveScene("greenhouse");
+                  else if (t < 12.0) setActiveScene("commercial");
+                  else setActiveScene("welfare");
                 }}
                 className="h-full w-full object-cover"
               />
@@ -170,9 +201,7 @@ export function HeroShortsSection({
               <div className="absolute top-3 right-3 left-3 flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-bold text-amber-300 backdrop-blur-sm">
                   <Sparkles className="h-3 w-3" aria-hidden="true" />
-                  {activeScene === "house"
-                    ? "주택용 · 일체형 시스템보일러"
-                    : "가온하우스 · 멀티V 농업용"}
+                  {currentScene.badge}
                 </span>
                 <button
                   type="button"
@@ -191,14 +220,10 @@ export function HeroShortsSection({
               {/* Bottom Caption */}
               <div className="absolute right-4 bottom-3 left-4">
                 <p className="text-sm font-extrabold text-white sm:text-base">
-                  {activeScene === "house"
-                    ? "등유 1드럼 32.3만 원 → 히트펌프 9만 원 (72%↓)"
-                    : "하우스 가온비 평당 35,000원 → 11,000원 (70%↓)"}
+                  {currentScene.title}
                 </p>
                 <p className="mt-0.5 text-[11px] text-white/80">
-                  {activeScene === "house"
-                    ? "영하 15℃에도 86% 난방 성능 유지 · 최고 온수 65℃"
-                    : "염수분무 1만 시간 통과 · 1,000평 기준 연 2,400만 원 절감"}
+                  {currentScene.sub}
                 </p>
               </div>
             </div>
