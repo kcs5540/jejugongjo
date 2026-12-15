@@ -28,16 +28,24 @@ export const metadata: Metadata = {
   openGraph: {
     title: SITE_CONFIG.seo.title,
     description: SITE_CONFIG.seo.description,
+    url: SITE_CONFIG.seo.url,
+    siteName: SITE_CONFIG.company.name,
     type: "website",
     locale: "ko_KR",
     images: [
       {
         url: "/images/hq_hero_bg.jpg",
-        width: 1200,
-        height: 675,
+        width: 1408,
+        height: 768,
         alt: "(주)제주공조 LG전자 공식시스템전문점 제주 히트펌프 시공",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_CONFIG.seo.title,
+    description: SITE_CONFIG.seo.description,
+    images: ["/images/hq_hero_bg.jpg"],
   },
 };
 

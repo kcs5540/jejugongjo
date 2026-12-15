@@ -48,6 +48,6 @@ export const SITE_CONFIG = {
     title: "(주)제주공조 본사 공식 | LG전자 히트펌프 보급사업 · 70% 정부지원 안내",
     description:
       "1995년 설립 32년차 LG전자 공식시스템전문점 (주)제주공조 본사 공식 히트펌프 안내. 제주 난방전기화 지원사업 최대 980만 원 지원(자부담 420만 원·12개월 무이자), 전용계량기 누진제 미적용, 무료 현장 실사 상담 064-745-9977.",
-    url: "https://lgjeju.com",
+    url: "https://jejugongjo.vercel.app",
   },
 } as const;
