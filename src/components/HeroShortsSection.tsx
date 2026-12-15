@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import {
   Award,
   ChevronRight,
@@ -91,9 +92,17 @@ export function HeroShortsSection({
       id="top"
       className="relative overflow-hidden bg-[hsl(170,40%,11%)] text-white"
     >
-      {/* Subtle warm editorial gradient */}
+      <Image
+        src="/images/jeju_sea_hero_bg.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        aria-hidden="true"
+        className="pointer-events-none object-cover object-center opacity-55"
+      />
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,hsla(170,55%,28%,0.42),transparent_55%),radial-gradient(circle_at_85%_80%,hsla(24,82%,52%,0.22),transparent_50%)]"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[hsl(170,42%,9%)]/92 via-[hsl(170,40%,11%)]/76 to-[hsl(170,40%,12%)]/48"
         aria-hidden="true"
       />
 
