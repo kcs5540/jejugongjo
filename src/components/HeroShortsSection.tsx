@@ -99,10 +99,10 @@ export function HeroShortsSection({
         priority
         sizes="100vw"
         aria-hidden="true"
-        className="pointer-events-none object-cover object-center opacity-55"
+        className="pointer-events-none object-cover object-center opacity-85"
       />
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[hsl(170,42%,9%)]/92 via-[hsl(170,40%,11%)]/76 to-[hsl(170,40%,12%)]/48"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[hsl(170,42%,8%)]/78 via-[hsl(170,40%,10%)]/48 to-[hsl(170,40%,12%)]/18"
         aria-hidden="true"
       />
 
@@ -126,7 +126,7 @@ export function HeroShortsSection({
             2027 정부지원사업 대비 · 우리 집 난방전기화 &amp; 우리 하우스 가온 지원
           </p>
 
-          <h1 className="mt-2 text-3xl font-extrabold leading-[1.2] tracking-tight sm:text-5xl">
+          <h1 className="mt-2 text-3xl font-extrabold leading-[1.2] tracking-tight drop-shadow-md sm:text-5xl">
             바람 많은 제주,
             <br />
             <span className="text-amber-300">이제 그 공기로 데웁니다</span>
