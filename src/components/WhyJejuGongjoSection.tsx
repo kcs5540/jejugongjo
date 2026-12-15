@@ -5,11 +5,11 @@ import {
   Award,
   CheckCircle2,
   ClipboardCheck,
+  ExternalLink,
   FileCheck2,
-  ShieldCheck,
+  MapPin,
   Wind,
   Wrench,
-  Zap,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/config/siteConfig";
 
@@ -372,23 +372,35 @@ export function WhyJejuGongjoSection() {
           })}
         </div>
 
-        {/* References */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[hsl(170,40%,11%)] px-5 py-4 text-white">
-          <div className="flex items-center gap-2 text-xs font-extrabold text-amber-300">
-            <Award className="h-4 w-4" aria-hidden="true" />
-            <span>32년 (주)제주공조 주요 공공·기업 시공 실적</span>
+        {/* References & Naver Place */}
+        <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl bg-[hsl(170,40%,11%)] px-5 py-4 text-white lg:flex-row lg:items-center">
+          <div className="space-y-2">
+            <div className="flex items-center gap-2 text-xs font-extrabold text-amber-300">
+              <Award className="h-4 w-4" aria-hidden="true" />
+              <span>32년 (주)제주공조 주요 공공·기업 시공 실적</span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {HVAC_REFERENCES.map((r) => (
+                <span
+                  key={r}
+                  className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] text-white/90"
+                >
+                  <CheckCircle2 className="h-3 w-3 text-amber-300" aria-hidden="true" />
+                  {r}
+                </span>
+              ))}
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2">
-            {HVAC_REFERENCES.map((r) => (
-              <span
-                key={r}
-                className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] text-white/90"
-              >
-                <CheckCircle2 className="h-3 w-3 text-amber-300" aria-hidden="true" />
-                {r}
-              </span>
-            ))}
-          </div>
+          <a
+            href={SITE_CONFIG.contact.naverPlaceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-premium inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-[#03C75A]/45 bg-[#03C75A]/18 px-4 py-2.5 text-xs font-extrabold text-white hover:bg-[#03C75A]/30"
+          >
+            <MapPin className="h-4 w-4 text-[#03C75A]" aria-hidden="true" />
+            <span>네이버 플레이스 · 오시는 길</span>
+            <ExternalLink className="h-3.5 w-3.5 text-white/75" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

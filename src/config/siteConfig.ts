@@ -29,6 +29,7 @@ export const SITE_CONFIG = {
     kakaoChannelName: "LG전자 공식시스템전문점(주)제주공조",
     lgPreSurveyUrl: "https://b2bmkt.lge.co.kr/LP=17440",
     officialBlogUrl: "https://blog.naver.com/benji9999/224515148558",
+    naverPlaceUrl: "https://naver.me/GRoqcUs1",
   },
   // 10_제안서_우리집_난방전기화.pdf 기준 (2026 기준 · 2027 공고 확정 시 변동 가능)
   residential2027: {

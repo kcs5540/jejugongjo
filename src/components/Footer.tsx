@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Lock, MessageSquare, Phone } from "lucide-react";
+import { Lock, MapPin, MessageSquare, Phone } from "lucide-react";
 import { SITE_CONFIG } from "@/config/siteConfig";
 
 export function Footer() {
@@ -83,6 +83,15 @@ export function Footer() {
                 >
                   <Phone className="h-3 w-3" aria-hidden="true" />
                   <span>{SITE_CONFIG.contact.phoneDisplay}</span>
+                </a>
+                <a
+                  href={SITE_CONFIG.contact.naverPlaceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#03C75A]/45 bg-[#03C75A]/15 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#03C75A]/30"
+                >
+                  <MapPin className="h-3 w-3 text-[#03C75A]" aria-hidden="true" />
+                  <span>네이버 플레이스</span>
                 </a>
                 <a
                   href={SITE_CONFIG.contact.officialBlogUrl}
