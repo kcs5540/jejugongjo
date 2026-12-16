@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import {
-  Award,
   ChevronRight,
   Pause,
   Play,
@@ -106,51 +105,42 @@ export function HeroShortsSection({
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 md:grid-cols-12 md:py-16">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 md:grid-cols-12 md:gap-12 md:py-20">
         {/* Left: LG 2027 Official Proposal Headline & Trust Metrics */}
         <div className="md:col-span-7">
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/35 bg-amber-400/15 px-3.5 py-1.5 text-xs font-extrabold text-amber-200">
-              <Trophy className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
-              <span>{SITE_CONFIG.company.awardBadge}</span>
-            </div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white/95">
-              <Award className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-              <span>
-                {SITE_CONFIG.company.yearsInBusiness}년차 {SITE_CONFIG.company.certification}
-              </span>
-            </div>
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-amber-200 backdrop-blur-sm">
+            <Trophy className="h-3.5 w-3.5 shrink-0 text-amber-300" aria-hidden="true" />
+            <span>
+              {SITE_CONFIG.company.awardBadge} · {SITE_CONFIG.company.yearsInBusiness}년차{" "}
+              {SITE_CONFIG.company.certification}
+            </span>
           </div>
 
-          <p className="mt-5 text-xs font-bold tracking-wide text-amber-300 sm:text-sm">
-            2027 정부지원사업 대비 · 우리 집 난방전기화 &amp; 우리 하우스 가온 지원
-          </p>
-
-          <h1 className="mt-2 text-3xl font-extrabold leading-[1.2] tracking-tight drop-shadow-md sm:text-5xl">
+          <h1 className="mt-5 text-3xl font-extrabold leading-[1.18] tracking-tight drop-shadow-md sm:text-5xl">
             바람 많은 제주,
             <br />
             <span className="text-amber-300">이제 그 공기로 데웁니다</span>
           </h1>
 
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
-            등유·LPG·심야전기·화목보일러 대신{" "}
-            <strong className="text-white">LG 일체형 시스템보일러 · 멀티V 농업용 히트펌프</strong>로
-            교체하세요. 설치비 최대 <strong className="text-amber-300">70%</strong> 지원부터
-            사전 서류 준비·사후관리까지{" "}
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/90 sm:text-base">
+            등유·LPG·심야전기·화목보일러를{" "}
+            <strong className="text-white">LG 히트펌프</strong>로 교체하세요.
+            설치비 최대 <strong className="text-amber-300">70%</strong> 지원부터
+            서류 준비·사후관리까지{" "}
             <strong className="text-white">(주)제주공조 본사</strong>가 직접 책임집니다.
           </p>
 
-          {/* 4 Key Metrics */}
-          <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          {/* 4 Key Metrics — clean minimal glass grid */}
+          <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {HERO_METRICS.map((m) => (
               <div
                 key={m.label}
-                className="rounded-2xl border border-white/12 bg-white/8 px-3.5 py-3 backdrop-blur-sm"
+                className="rounded-2xl bg-white/10 px-3.5 py-3.5 backdrop-blur-md"
               >
-                <p className="text-base font-extrabold text-amber-300 sm:text-lg">
+                <p className="text-lg font-extrabold tracking-tight text-amber-300 sm:text-xl">
                   {m.value}
                 </p>
-                <p className="mt-0.5 text-[11px] leading-snug text-white/80">
+                <p className="mt-1 text-[11px] leading-snug text-white/80">
                   {m.label}
                 </p>
               </div>

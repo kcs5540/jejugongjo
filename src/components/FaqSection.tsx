@@ -34,24 +34,24 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-16">
+    <section id="faq" className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24">
       <div className="text-center">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3.5 py-1 text-xs font-bold text-primary">
+        <p className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-widest text-primary">
           <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
-          자주 묻는 질문
-        </span>
-        <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+          04 · 자주 묻는 질문
+        </p>
+        <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl">
           주택용 · 가온하우스 · 숙박업소 궁금한 점 모음
         </h2>
       </div>
 
-      <div className="mt-8 space-y-3">
+      <div className="mt-10 space-y-3.5">
         {FAQS.map((item, idx) => {
           const isOpen = openIndex === idx;
           return (
             <div
               key={item.q}
-              className="overflow-hidden rounded-2xl border border-border bg-card shadow-xs"
+              className="overflow-hidden rounded-2xl bg-white shadow-xs"
             >
               <button
                 type="button"

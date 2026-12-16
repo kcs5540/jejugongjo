@@ -3,7 +3,6 @@
 import { useState } from "react";
 import {
   Award,
-  CheckCircle2,
   ClipboardCheck,
   ExternalLink,
   FileCheck2,
@@ -92,30 +91,31 @@ export function WhyJejuGongjoSection() {
   const currentStep = PRINCIPLE_STEPS[activeStep];
 
   return (
-    <section id="process" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+    <section id="process" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
       {/* 1. Trust & Warranty Metrics */}
       <div className="text-center">
-        <span className="inline-block rounded-full bg-primary/10 px-3.5 py-1 text-xs font-bold text-primary">
-          WHY {SITE_CONFIG.company.name} × LG전자
-        </span>
-        <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+        <p className="text-xs font-extrabold tracking-widest text-primary">
+          02 · WHY {SITE_CONFIG.company.name} × LG전자
+        </p>
+        <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl">
           설치보다 중요한 것은 그 다음입니다
         </h2>
-        <p className="mx-auto mt-2.5 max-w-2xl text-sm text-muted-foreground sm:text-base">
-          1995년 설립 32년차 건설업 등록 본사{" "}
-          <strong className="text-primary">(주)제주공조</strong>와 제주 A/S 엔지니어 65명 체제가
-          보증부터 사후관리까지 끝까지 책임집니다.
+        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+          32년차 건설업 등록 본사 <strong className="text-primary">(주)제주공조</strong>와
+          제주 A/S 엔지니어 65명이 보증부터 사후관리까지 끝까지 책임집니다.
         </p>
       </div>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {TRUST_METRICS.map((m) => (
           <article
             key={m.label}
-            className="hover-elevate rounded-2xl border border-border bg-card p-5 shadow-xs"
+            className="hover-elevate rounded-2xl bg-white p-6 shadow-sm"
           >
-            <p className="text-3xl font-extrabold text-primary sm:text-4xl">{m.value}</p>
-            <h3 className="mt-2 text-sm font-extrabold text-foreground sm:text-base">
+            <p className="text-4xl font-extrabold tracking-tight text-primary sm:text-5xl">
+              {m.value}
+            </p>
+            <h3 className="mt-3 text-sm font-extrabold text-foreground sm:text-base">
               {m.label}
             </h3>
             <p className="mt-1 text-xs text-muted-foreground">{m.sub}</p>
@@ -124,8 +124,8 @@ export function WhyJejuGongjoSection() {
       </div>
 
       {/* 2. Interactive Heat Pump Principle Diagram */}
-      <div className="mt-12 overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
-        <div className="border-b border-border bg-muted/45 px-6 py-5 sm:px-8">
+      <div className="mt-14 overflow-hidden rounded-3xl bg-white shadow-sm">
+        <div className="border-b border-border/60 bg-muted/40 px-6 py-5 sm:px-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span className="text-xs font-extrabold text-accent">
@@ -323,15 +323,15 @@ export function WhyJejuGongjoSection() {
               {currentStep.desc}
             </p>
             <div className="grid grid-cols-2 gap-3 pt-2 text-xs">
-              <div className="rounded-xl border border-border bg-muted/50 p-3.5">
+              <div className="rounded-xl bg-muted/55 p-4">
                 <p className="font-extrabold text-primary">주택용 (일체형)</p>
-                <p className="mt-1 text-muted-foreground">
+                <p className="mt-1 leading-relaxed text-muted-foreground">
                   순환펌프·팽창탱크·열교환기 내장으로 설치 간편 &amp; 창구 일원화
                 </p>
               </div>
-              <div className="rounded-xl border border-border bg-muted/50 p-3.5">
+              <div className="rounded-xl bg-muted/55 p-4">
                 <p className="font-extrabold text-accent">가온하우스 (멀티V)</p>
-                <p className="mt-1 text-muted-foreground">
+                <p className="mt-1 leading-relaxed text-muted-foreground">
                   염수분무 1만 시간 통과 · 분할제상으로 제상 중에도 난방 유지
                 </p>
               </div>
@@ -341,8 +341,8 @@ export function WhyJejuGongjoSection() {
       </div>
 
       {/* 3. Process Steps */}
-      <div className="mt-12 rounded-3xl border border-border bg-card p-6 shadow-xs sm:p-8">
-        <div className="flex flex-col justify-between gap-2 border-b border-border pb-4 sm:flex-row sm:items-end">
+      <div className="mt-14 rounded-3xl bg-white p-6 shadow-sm sm:p-10">
+        <div className="flex flex-col justify-between gap-2 border-b border-border/60 pb-5 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-extrabold text-accent">복잡한 서류와 정산은 본사가 돕습니다</p>
             <h3 className="mt-1 text-xl font-extrabold text-foreground sm:text-2xl">
@@ -358,7 +358,7 @@ export function WhyJejuGongjoSection() {
           {OFFICIAL_STEPS.map((s) => {
             const Icon = s.icon;
             return (
-              <div key={s.step} className="rounded-2xl border border-border bg-muted/35 p-4">
+              <div key={s.step} className="rounded-2xl bg-muted/45 p-5">
                 <div className="flex items-center justify-between">
                   <span className="rounded-md bg-primary px-2 py-0.5 text-[11px] font-extrabold text-white">
                     {s.step}
@@ -373,23 +373,15 @@ export function WhyJejuGongjoSection() {
         </div>
 
         {/* References & Naver Place */}
-        <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl bg-[hsl(170,40%,11%)] px-5 py-4 text-white lg:flex-row lg:items-center">
-          <div className="space-y-2">
+        <div className="mt-8 flex flex-col justify-between gap-4 rounded-2xl bg-[hsl(170,40%,11%)] px-6 py-5 text-white lg:flex-row lg:items-center">
+          <div className="space-y-1.5">
             <div className="flex items-center gap-2 text-xs font-extrabold text-amber-300">
-              <Award className="h-4 w-4" aria-hidden="true" />
+              <Award className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>32년 (주)제주공조 주요 공공·기업 시공 실적</span>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {HVAC_REFERENCES.map((r) => (
-                <span
-                  key={r}
-                  className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] text-white/90"
-                >
-                  <CheckCircle2 className="h-3 w-3 text-amber-300" aria-hidden="true" />
-                  {r}
-                </span>
-              ))}
-            </div>
+            <p className="text-xs leading-relaxed text-white/85">
+              {HVAC_REFERENCES.join(" · ")}
+            </p>
           </div>
           <a
             href={SITE_CONFIG.contact.naverPlaceUrl}

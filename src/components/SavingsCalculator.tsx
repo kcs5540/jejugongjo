@@ -97,24 +97,23 @@ export function SavingsCalculator({
   return (
     <section
       id="calculator"
-      className="border-y border-border bg-muted/60 py-14 sm:py-20"
+      className="bg-muted/50 py-16 sm:py-24"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/12 px-3.5 py-1 text-xs font-bold text-accent">
+          <p className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-widest text-accent">
             <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
-            30초 체감 절감 · 구독 시뮬레이터
-          </span>
-          <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+            03 · 30초 체감 절감 시뮬레이터
+          </p>
+          <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl">
             바꾸면 매달 얼마나 남는지, 숫자로 바로 확인하세요
           </h2>
-          <p className="mt-2 text-sm text-muted-foreground sm:text-base">
-            LG 공식 에너지비용 절감분석(2026.11) 및 제주 남원읍 실제 농가 비교 데이터를 바탕으로
-            계산합니다.
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            LG 공식 에너지비용 절감분석 및 제주 남원읍 실제 농가 비교 데이터를 바탕으로 계산합니다.
           </p>
         </div>
 
-        <div className="mt-8 grid gap-6 rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-8 lg:grid-cols-12">
+        <div className="mt-10 grid gap-8 rounded-3xl bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-12">
           {/* Left Controls */}
           <div className="space-y-6 lg:col-span-7">
             <div>

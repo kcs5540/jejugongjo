@@ -164,17 +164,16 @@ export function SectorTabsSection({
   };
 
   return (
-    <section id="sectors" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+    <section id="sectors" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
       <div className="text-center">
-        <span className="inline-block rounded-full bg-primary/10 px-3.5 py-1 text-xs font-bold text-primary">
-          4대 맞춤 지원분야
-        </span>
-        <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+        <p className="text-xs font-extrabold tracking-widest text-primary">
+          01 · 4대 맞춤 지원분야
+        </p>
+        <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl">
           우리 집·하우스·사업장에 맞는 지원 조건을 확인하세요
         </h2>
-        <p className="mx-auto mt-2.5 max-w-2xl text-sm text-muted-foreground sm:text-base">
-          주택용부터 제주 감귤 가온하우스, 소상공인 숙박업소, 사회복지시설까지 분야별 지원 한도와
-          최적 조합을 한눈에 정리했습니다.
+        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+          주택용부터 감귤 가온하우스, 소상공인·숙박업소, 사회복지시설까지 한눈에 비교해 드립니다.
         </p>
       </div>
 
@@ -204,7 +203,7 @@ export function SectorTabsSection({
       </div>
 
       {/* Active Sector Panel */}
-      <div className="mt-6 overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+      <div className="mt-7 overflow-hidden rounded-3xl bg-white shadow-sm">
         <div className="grid md:grid-cols-12">
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted md:col-span-5 md:aspect-auto md:min-h-[380px]">
             <Image
@@ -236,12 +235,12 @@ export function SectorTabsSection({
               </p>
 
               {/* Support Ratio Visual Bar */}
-              <div className="mt-5 rounded-2xl border border-border bg-muted/45 p-4">
+              <div className="mt-6 rounded-2xl bg-muted/55 p-4 sm:p-5">
                 <div className="flex items-center justify-between text-xs font-bold text-foreground">
                   <span>{active.breakdown.totalLabel}</span>
                   <span className="text-primary">보조 {active.breakdown.govPct}%</span>
                 </div>
-                <div className="mt-2 flex h-3.5 w-full overflow-hidden rounded-full bg-border">
+                <div className="mt-2.5 flex h-3 w-full overflow-hidden rounded-full bg-border">
                   <div
                     className="bg-primary transition-all duration-500"
                     style={{ width: `${active.breakdown.govPct}%` }}
@@ -251,11 +250,11 @@ export function SectorTabsSection({
                     style={{ width: `${active.breakdown.selfPct}%` }}
                   />
                 </div>
-                <div className="mt-2.5 grid gap-1 text-[11px] sm:grid-cols-2 sm:text-xs">
+                <div className="mt-3 grid gap-1.5 text-[11px] sm:grid-cols-2 sm:text-xs">
                   <p className="font-bold text-primary">● {active.breakdown.govLabel}</p>
                   <p className="font-bold text-accent">● {active.breakdown.selfLabel}</p>
                 </div>
-                <p className="mt-2 border-t border-border/80 pt-2 text-[11px] font-semibold text-foreground/80">
+                <p className="mt-2.5 pt-2 text-[11px] font-semibold text-foreground/75">
                   {active.breakdown.extraNote}
                 </p>
               </div>

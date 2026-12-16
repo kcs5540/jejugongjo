@@ -115,9 +115,9 @@ export function ConsultFormSection({
   };
 
   return (
-    <section id="consult-form" className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20">
-      <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-lg">
-        <div className="bg-[hsl(170,40%,11%)] px-6 py-7 text-white sm:px-10">
+    <section id="consult-form" className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24">
+      <div className="overflow-hidden rounded-3xl bg-white shadow-lg">
+        <div className="bg-[hsl(170,40%,11%)] px-6 py-8 text-white sm:px-10 sm:py-10">
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-amber-300">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             <span>
