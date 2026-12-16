@@ -305,24 +305,28 @@ export default function AdminPage() {
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-extrabold text-primary">
-                        {SECTOR_LABEL[row.sector] || row.sector}
-                      </span>
-                      <span className="text-base font-extrabold text-foreground">
-                        {row.name}
-                      </span>
-                      <a
-                        href={`tel:${row.phone.replace(/\D/g, "")}`}
-                        className="text-sm font-bold text-accent underline"
-                      >
-                        {row.phone}
-                      </a>
-                      {row.utm_source && (
-                        <span className="rounded bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
-                          유입: {row.utm_source}
+                    <div className="space-y-1.5">
+                      <div>
+                        <span className="inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-extrabold text-primary">
+                          {SECTOR_LABEL[row.sector] || row.sector}
                         </span>
-                      )}
+                      </div>
+                      <p className="text-base font-extrabold text-foreground">
+                        {row.name}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <a
+                          href={`tel:${row.phone.replace(/\D/g, "")}`}
+                          className="text-sm font-bold text-accent underline"
+                        >
+                          {row.phone}
+                        </a>
+                        {row.utm_source && (
+                          <span className="rounded bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                            유입: {row.utm_source}
+                          </span>
+                        )}
+                      </div>
                     </div>
                     <p className="mt-1.5 text-xs text-muted-foreground">
                       {new Date(row.created_at).toLocaleString("ko-KR")} · {row.region_city}{" "}
