@@ -39,10 +39,15 @@ function escapeCell(v: unknown) {
   return `"${s}"`;
 }
 
+// 시안 작업 중 비밀번호 없이 바로 접근 (정식 오픈 시 true로 복구)
+const REQUIRE_ADMIN_AUTH = false;
+
 async function handleExport(password: string, sector: string) {
-  const expected = process.env.ADMIN_PASSWORD || "jeju1995";
-  if (password !== expected) {
-    return NextResponse.json({ error: "관리자 비밀번호가 올바르지 않습니다." }, { status: 401 });
+  if (REQUIRE_ADMIN_AUTH) {
+    const expected = process.env.ADMIN_PASSWORD || "jeju1995";
+    if (password !== expected) {
+      return NextResponse.json({ error: "관리자 비밀번호가 올바르지 않습니다." }, { status: 401 });
+    }
   }
 
   if (!isSupabaseConfigured()) {

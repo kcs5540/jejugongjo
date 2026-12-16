@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { isSupabaseConfigured, supabaseRest } from "@/lib/supabaseAdmin";
 
+// 시안 작업 중 비밀번호 없이 바로 접근 (정식 오픈 시 true로 복구)
+const REQUIRE_ADMIN_AUTH = false;
+
 function isAuthorized(req: Request) {
+  if (!REQUIRE_ADMIN_AUTH) return true;
   const expected = process.env.ADMIN_PASSWORD || "jeju1995";
   const provided = req.headers.get("x-admin-password") || "";
   return provided === expected;

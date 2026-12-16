@@ -46,9 +46,12 @@ const STATUS_OPTIONS: { value: ConsultRow["status"]; label: string }[] = [
   { value: "closed", label: "종료" },
 ];
 
+// 시안 작업 중 비밀번호 없이 바로 접근 (정식 오픈 시 true로 복구)
+const REQUIRE_ADMIN_AUTH = false;
+
 export default function AdminPage() {
   const [password, setPassword] = useState("");
-  const [authed, setAuthed] = useState(false);
+  const [authed, setAuthed] = useState(!REQUIRE_ADMIN_AUTH);
   const [loading, setLoading] = useState(false);
   const [configured, setConfigured] = useState(true);
   const [items, setItems] = useState<ConsultRow[]>([]);
@@ -62,6 +65,9 @@ export default function AdminPage() {
     const ua = navigator.userAgent || "";
     setIsKakaoInApp(/KAKAOTALK/i.test(ua));
     setIsAndroid(/Android/i.test(ua));
+    if (!REQUIRE_ADMIN_AUTH) {
+      void fetchList("");
+    }
   }, []);
 
   const openExternalBrowser = () => {
