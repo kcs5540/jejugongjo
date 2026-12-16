@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
   Download,
+  ExternalLink,
   Lock,
   RefreshCw,
   Save,
@@ -54,6 +55,23 @@ export default function AdminPage() {
   const [filterSector, setFilterSector] = useState<string>("all");
   const [error, setError] = useState("");
   const [memoDrafts, setMemoDrafts] = useState<Record<string, string>>({});
+  const [isKakaoInApp, setIsKakaoInApp] = useState(false);
+  const [isAndroid, setIsAndroid] = useState(false);
+
+  useEffect(() => {
+    const ua = navigator.userAgent || "";
+    setIsKakaoInApp(/KAKAOTALK/i.test(ua));
+    setIsAndroid(/Android/i.test(ua));
+  }, []);
+
+  const openExternalBrowser = () => {
+    if (isAndroid) {
+      const target = `${window.location.host}${window.location.pathname}${window.location.search}`;
+      window.location.href = `intent://${target}#Intent;scheme=https;package=com.android.chrome;end`;
+      return;
+    }
+    alert("우측 하단 또는 상단 메뉴(⋯ / 공유)에서 '다른 브라우저로 열기'를 선택해 주세요.");
+  };
 
   const fetchList = async (pw: string) => {
     setLoading(true);
@@ -106,54 +124,26 @@ export default function AdminPage() {
     filterSector === "all" ? items : items.filter((i) => i.sector === filterSector);
 
   const exportCsv = () => {
-    const headers = [
-      "접수일시",
-      "상태",
-      "분야",
-      "성함/상호",
-      "연락처",
-      "시",
-      "읍면동",
-      "기존난방",
-      "면적(평)",
-      "재배작물",
-      "시뮬레이터요약",
-      "고객메모",
-      "유입채널(UTM)",
-      "관리자메모",
-    ];
-    const escapeCell = (v: unknown) => {
-      const s = String(v ?? "").replace(/"/g, '""');
-      return `"${s}"`;
-    };
-    const rows = filtered.map((r) => [
-      new Date(r.created_at).toLocaleString("ko-KR"),
-      STATUS_OPTIONS.find((s) => s.value === r.status)?.label || r.status,
-      SECTOR_LABEL[r.sector] || r.sector,
-      r.name,
-      r.phone,
-      r.region_city,
-      r.region_detail || "",
-      r.current_heating || "",
-      r.area_pyeong ?? "",
-      r.crop_type || "",
-      r.calculator_summary || "",
-      r.note || "",
-      r.utm_source || "",
-      r.admin_memo || "",
-    ]);
-    const csv =
-      "\uFEFF" +
-      [headers.map(escapeCell).join(","), ...rows.map((r) => r.map(escapeCell).join(","))].join(
-        "\r\n"
-      );
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `제주공조_상담접수_${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = "/api/admin/consults/export";
+    form.style.display = "none";
+
+    const pwInput = document.createElement("input");
+    pwInput.type = "hidden";
+    pwInput.name = "password";
+    pwInput.value = password;
+    form.appendChild(pwInput);
+
+    const sectorInput = document.createElement("input");
+    sectorInput.type = "hidden";
+    sectorInput.name = "sector";
+    sectorInput.value = filterSector;
+    form.appendChild(sectorInput);
+
+    document.body.appendChild(form);
+    form.submit();
+    document.body.removeChild(form);
   };
 
   if (!authed) {
@@ -215,6 +205,21 @@ export default function AdminPage() {
   return (
     <main className="min-h-screen bg-background px-4 py-8 sm:px-6">
       <div className="mx-auto max-w-6xl">
+        {isKakaoInApp && (
+          <div className="mb-4 flex flex-col gap-2 rounded-2xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-950 sm:flex-row sm:items-center sm:justify-between">
+            <p className="font-semibold">
+              카카오톡 내부 화면에서는 파일 다운로드가 차단될 수 있습니다. 엑셀 다운로드 시 외부 브라우저로 열어 주세요.
+            </p>
+            <button
+              type="button"
+              onClick={openExternalBrowser}
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-extrabold text-white hover:bg-amber-700"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              <span>크롬/외부 브라우저로 열기</span>
+            </button>
+          </div>
+        )}
         <div className="flex flex-col justify-between gap-4 border-b border-border pb-5 sm:flex-row sm:items-center">
           <div>
             <Link
