@@ -97,7 +97,7 @@ export function SavingsCalculator({
   return (
     <section
       id="calculator"
-      className="bg-muted/50 py-16 sm:py-24"
+      className="bg-white py-16 sm:py-24"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="text-center">
@@ -113,7 +113,7 @@ export function SavingsCalculator({
           </p>
         </div>
 
-        <div className="mt-10 grid gap-8 rounded-3xl bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-12">
+        <div className="mt-10 grid gap-8 rounded-3xl border border-border/60 bg-background p-6 shadow-sm sm:p-10 lg:grid-cols-12">
           {/* Left Controls */}
           <div className="space-y-6 lg:col-span-7">
             <div>

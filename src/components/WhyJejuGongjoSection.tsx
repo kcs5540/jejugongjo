@@ -91,41 +91,74 @@ export function WhyJejuGongjoSection() {
   const currentStep = PRINCIPLE_STEPS[activeStep];
 
   return (
-    <section id="process" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-      {/* 1. Trust & Warranty Metrics */}
-      <div className="text-center">
-        <p className="text-xs font-extrabold tracking-widest text-primary">
-          02 · WHY {SITE_CONFIG.company.name} × LG전자
-        </p>
-        <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-          설치보다 중요한 것은 그 다음입니다
-        </h2>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-          32년차 건설업 등록 본사 <strong className="text-primary">(주)제주공조</strong>와
-          제주 A/S 엔지니어 65명이 보증부터 사후관리까지 끝까지 책임집니다.
-        </p>
-      </div>
-
-      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {TRUST_METRICS.map((m) => (
-          <article
-            key={m.label}
-            className="hover-elevate rounded-2xl bg-white p-6 shadow-sm"
-          >
-            <p className="text-4xl font-extrabold tracking-tight text-primary sm:text-5xl">
-              {m.value}
+    <section id="process">
+      {/* 1. Full-Bleed Dark Forest Band: Trust Metrics & Before/After Proof */}
+      <div className="bg-[hsl(170,40%,11%)] py-16 text-white sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="text-center">
+            <p className="text-xs font-extrabold tracking-widest text-amber-300">
+              02 · WHY {SITE_CONFIG.company.name} × LG전자
             </p>
-            <h3 className="mt-3 text-sm font-extrabold text-foreground sm:text-base">
-              {m.label}
-            </h3>
-            <p className="mt-1 text-xs text-muted-foreground">{m.sub}</p>
-          </article>
-        ))}
+            <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+              설치보다 중요한 것은 그 다음입니다
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
+              32년차 건설업 등록 본사 <strong className="text-white">(주)제주공조</strong>와
+              제주 A/S 엔지니어 65명이 보증부터 사후관리까지 끝까지 책임집니다.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {TRUST_METRICS.map((m) => (
+              <article
+                key={m.label}
+                className="rounded-2xl border border-white/12 bg-white/8 p-6 backdrop-blur-sm"
+              >
+                <p className="text-4xl font-extrabold tracking-tight text-amber-300 sm:text-5xl">
+                  {m.value}
+                </p>
+                <h3 className="mt-3 text-sm font-extrabold text-white sm:text-base">
+                  {m.label}
+                </h3>
+                <p className="mt-1 text-xs text-white/75">{m.sub}</p>
+              </article>
+            ))}
+          </div>
+
+          {/* Crisp Before/After Cost Comparison Cards */}
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <div className="flex flex-col justify-between rounded-2xl border border-white/12 bg-white/6 p-6 sm:flex-row sm:items-center">
+              <div>
+                <p className="text-xs font-bold text-amber-300">주택용 · 등유 1드럼 기준</p>
+                <p className="mt-1.5 text-sm text-white/75">
+                  기존 등유 <span className="line-through">월 32.3만 원</span> →{" "}
+                  <strong className="text-lg text-white">히트펌프 약 9만 원</strong>
+                </p>
+              </div>
+              <p className="mt-3 text-3xl font-extrabold tracking-tight text-amber-300 sm:mt-0">
+                72% ↓
+              </p>
+            </div>
+            <div className="flex flex-col justify-between rounded-2xl border border-white/12 bg-white/6 p-6 sm:flex-row sm:items-center">
+              <div>
+                <p className="text-xs font-bold text-amber-300">가온하우스 · 연 평당 가온비</p>
+                <p className="mt-1.5 text-sm text-white/75">
+                  기존 열풍기 <span className="line-through">35,000원</span> →{" "}
+                  <strong className="text-lg text-white">멀티V 11,000원</strong>
+                </p>
+              </div>
+              <p className="mt-3 text-3xl font-extrabold tracking-tight text-amber-300 sm:mt-0">
+                70% ↓
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* 2. Interactive Heat Pump Principle Diagram */}
-      <div className="mt-14 overflow-hidden rounded-3xl bg-white shadow-sm">
-        <div className="border-b border-border/60 bg-muted/40 px-6 py-5 sm:px-8">
+      {/* 2. Interactive Heat Pump Principle Diagram & 4-Step Process */}
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <div className="overflow-hidden rounded-3xl bg-white shadow-sm">
+          <div className="border-b border-border/60 bg-muted/40 px-6 py-5 sm:px-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span className="text-xs font-extrabold text-accent">
@@ -393,6 +426,7 @@ export function WhyJejuGongjoSection() {
             <span>네이버 플레이스 · 오시는 길</span>
             <ExternalLink className="h-3.5 w-3.5 text-white/75" aria-hidden="true" />
           </a>
+        </div>
         </div>
       </div>
     </section>

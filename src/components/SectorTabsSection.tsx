@@ -164,7 +164,8 @@ export function SectorTabsSection({
   };
 
   return (
-    <section id="sectors" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+    <section id="sectors" className="bg-white py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
       <div className="text-center">
         <p className="text-xs font-extrabold tracking-widest text-primary">
           01 · 4대 맞춤 지원분야
@@ -203,7 +204,7 @@ export function SectorTabsSection({
       </div>
 
       {/* Active Sector Panel */}
-      <div className="mt-7 overflow-hidden rounded-3xl bg-white shadow-sm">
+      <div className="mt-8 overflow-hidden rounded-3xl border border-border/60 bg-background shadow-sm">
         <div className="grid md:grid-cols-12">
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted md:col-span-5 md:aspect-auto md:min-h-[380px]">
             <Image
@@ -285,6 +286,7 @@ export function SectorTabsSection({
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );
