@@ -5,7 +5,7 @@ function LgSymbolMark() {
   return (
     <svg
       viewBox="0 0 40 40"
-      className="h-9 w-9 shrink-0 sm:h-10 sm:w-10"
+      className="h-8 w-8 shrink-0 sm:h-10 sm:w-10"
       aria-hidden="true"
     >
       <circle cx="20" cy="20" r="19" fill="#A50034" />
@@ -36,10 +36,10 @@ function LgSymbolMark() {
 export function Header() {
   return (
     <header className="sticky top-0 z-40 glass-header">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3">
         <a
           href="#top"
-          className="group flex items-center gap-2.5"
+          className="group flex min-w-0 items-center gap-2 sm:gap-2.5"
           aria-label={`${SITE_CONFIG.company.name} LG전자 공식전문점 홈`}
         >
           <LgSymbolMark />
@@ -61,7 +61,7 @@ export function Header() {
           </div>
         </a>
 
-        <nav aria-label="주요 바로가기" className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <nav aria-label="주요 바로가기" className="flex shrink-0 items-center gap-1 sm:gap-2">
           <a
             href="#sectors"
             className="hidden whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-foreground/80 transition-colors hover:bg-muted hover:text-primary md:inline-block"
@@ -82,15 +82,16 @@ export function Header() {
           </a>
           <a
             href={SITE_CONFIG.contact.phoneHref}
-            className="btn-premium inline-flex items-center gap-1 whitespace-nowrap rounded-xl border border-primary/20 bg-white px-2.5 py-2 text-xs font-bold text-primary shadow-xs hover:bg-muted sm:gap-1.5 sm:px-3.5 sm:text-sm"
+            aria-label={`본사 전화 ${SITE_CONFIG.contact.phoneDisplay}`}
+            className="btn-premium inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-primary/20 bg-white px-2 py-1.5 text-[11px] font-bold text-primary shadow-xs hover:bg-muted sm:gap-1.5 sm:rounded-xl sm:px-3.5 sm:py-2 sm:text-sm"
           >
-            <Phone className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
-            <span className="sm:hidden">본사전화</span>
+            <Phone className="h-3 w-3 shrink-0 text-accent sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+            <span className="sm:hidden">전화</span>
             <span className="hidden sm:inline">{SITE_CONFIG.contact.phoneDisplay}</span>
           </a>
           <a
             href="#consult-form"
-            className="btn-premium inline-flex items-center whitespace-nowrap rounded-xl bg-accent px-2.5 py-2 text-xs font-bold text-accent-foreground shadow-sm hover:opacity-95 sm:px-4 sm:text-sm"
+            className="btn-premium inline-flex items-center whitespace-nowrap rounded-lg bg-accent px-2.5 py-1.5 text-[11px] font-bold text-accent-foreground shadow-sm hover:opacity-95 sm:rounded-xl sm:px-4 sm:py-2 sm:text-sm"
           >
             <span className="sm:hidden">상담접수</span>
             <span className="hidden sm:inline">무료 상담 접수</span>
