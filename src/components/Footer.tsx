@@ -76,37 +76,37 @@ export function Footer() {
                 </strong>{" "}
                 등 LG 전 품목을 본사에서 직접 설계·시공합니다.
               </p>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-3.5 grid grid-cols-2 gap-2">
                 <a
                   href={SITE_CONFIG.contact.phoneHref}
-                  className="inline-flex items-center gap-1 rounded-lg bg-accent px-3 py-1.5 text-[11px] font-bold text-white hover:opacity-95"
+                  className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-accent px-2.5 py-2 text-[11px] font-bold text-white hover:opacity-95"
                 >
-                  <Phone className="h-3 w-3" aria-hidden="true" />
+                  <Phone className="h-3 w-3 shrink-0" aria-hidden="true" />
                   <span>{SITE_CONFIG.contact.phoneDisplay}</span>
                 </a>
                 <a
                   href={SITE_CONFIG.contact.naverPlaceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#03C75A]/45 bg-[#03C75A]/15 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#03C75A]/30"
+                  className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[#03C75A]/45 bg-[#03C75A]/15 px-2.5 py-2 text-[11px] font-bold text-white hover:bg-[#03C75A]/30"
                 >
-                  <MapPin className="h-3 w-3 text-[#03C75A]" aria-hidden="true" />
+                  <MapPin className="h-3 w-3 shrink-0 text-[#03C75A]" aria-hidden="true" />
                   <span>네이버 플레이스</span>
                 </a>
                 <a
                   href={SITE_CONFIG.contact.officialBlogUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-white/20"
+                  className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-white/20 bg-white/10 px-2.5 py-2 text-[11px] font-bold text-white hover:bg-white/20"
                 >
-                  <MessageSquare className="h-3 w-3" aria-hidden="true" />
+                  <MessageSquare className="h-3 w-3 shrink-0" aria-hidden="true" />
                   <span>공식 블로그</span>
                 </a>
                 <Link
                   href="/admin"
-                  className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 text-[11px] font-medium text-white/60 hover:text-white"
+                  className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-white/15 bg-white/5 px-2.5 py-2 text-[11px] font-medium text-white/70 hover:text-white"
                 >
-                  <Lock className="h-3 w-3" aria-hidden="true" />
+                  <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
                   <span>관리자</span>
                 </Link>
               </div>
