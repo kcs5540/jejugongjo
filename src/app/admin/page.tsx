@@ -675,14 +675,16 @@ export default function AdminPage() {
                         </div>
                         <div className="space-y-1.5 pt-0.5">
                           <p className="text-[11px] font-bold text-amber-900/80">
-                            자동입력 예시 <span className="font-medium text-muted-foreground">(누르면 바로 기록됩니다)</span>
+                            자동입력 예시 <span className="font-medium text-muted-foreground">(누르면 입력창에 들어가고, [기록]을 누르면 저장됩니다)</span>
                           </p>
                           <div className="flex flex-wrap gap-1.5">
                             {QUICK_LOG_TEMPLATES.map((tpl) => (
                               <button
                                 key={tpl}
                                 type="button"
-                                onClick={() => void handleAddLog(row, tpl, "log")}
+                                onClick={() =>
+                                  setLogDrafts((prev) => ({ ...prev, [row.id]: tpl }))
+                                }
                                 className="rounded-lg border border-amber-200/80 bg-white px-2.5 py-1.5 text-[11px] font-bold text-foreground/85 hover:border-amber-500 hover:text-amber-900"
                               >
                                 + {tpl}
