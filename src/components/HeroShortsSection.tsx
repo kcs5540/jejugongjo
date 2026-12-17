@@ -111,8 +111,8 @@ export function HeroShortsSection({
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-amber-200 backdrop-blur-sm">
             <Trophy className="h-3.5 w-3.5 shrink-0 text-amber-300" aria-hidden="true" />
             <span>
-              {SITE_CONFIG.company.awardBadge} · {SITE_CONFIG.company.yearsInBusiness}년차{" "}
-              {SITE_CONFIG.company.certification}
+              {SITE_CONFIG.company.awardBadge} · LG전자 {SITE_CONFIG.company.yearsInBusiness}년차
+              공식시스템전문점
             </span>
           </div>
 
