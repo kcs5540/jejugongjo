@@ -60,6 +60,18 @@ export async function PATCH(req: Request) {
     };
     if (body.status) updatePayload.status = String(body.status);
     if (typeof body.admin_memo === "string") updatePayload.admin_memo = body.admin_memo;
+    if (body.assigned_to !== undefined) {
+      updatePayload.assigned_to = body.assigned_to ? String(body.assigned_to) : null;
+    }
+    if (body.estimated_amount !== undefined) {
+      updatePayload.estimated_amount = body.estimated_amount ? String(body.estimated_amount) : null;
+    }
+    if (body.follow_up_date !== undefined) {
+      updatePayload.follow_up_date = body.follow_up_date ? String(body.follow_up_date) : null;
+    }
+    if (Array.isArray(body.consultation_logs)) {
+      updatePayload.consultation_logs = body.consultation_logs;
+    }
 
     const res = await supabaseRest(`?id=eq.${encodeURIComponent(id)}`, {
       method: "PATCH",

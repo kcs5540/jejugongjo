@@ -30,8 +30,18 @@ create table if not exists public.jejugongjo_consultations (
 
   -- 영업 관리(CRM) 상태
   status text not null default 'new' check (status in ('new', 'contacted', 'site_visit', 'contracted', 'closed')),
-  admin_memo text
+  admin_memo text,
+  assigned_to text,
+  estimated_amount text,
+  follow_up_date date,
+  consultation_logs jsonb not null default '[]'::jsonb
 );
+
+-- 기존 테이블 업그레이드용 (이미 테이블이 생성된 경우 아래 4줄만 실행)
+alter table public.jejugongjo_consultations add column if not exists assigned_to text;
+alter table public.jejugongjo_consultations add column if not exists estimated_amount text;
+alter table public.jejugongjo_consultations add column if not exists follow_up_date date;
+alter table public.jejugongjo_consultations add column if not exists consultation_logs jsonb not null default '[]'::jsonb;
 
 create index if not exists idx_jejugongjo_consultations_created_at
   on public.jejugongjo_consultations (created_at desc);

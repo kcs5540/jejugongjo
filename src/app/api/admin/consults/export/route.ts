@@ -32,6 +32,9 @@ interface ConsultRow {
   note: string | null;
   utm_source: string | null;
   admin_memo: string | null;
+  assigned_to?: string | null;
+  estimated_amount?: string | null;
+  follow_up_date?: string | null;
 }
 
 function escapeCell(v: unknown) {
@@ -81,6 +84,9 @@ async function handleExport(password: string, sector: string) {
     "시뮬레이터요약",
     "고객메모",
     "유입채널(UTM)",
+    "담당자",
+    "안내견적",
+    "실사/재연락일",
     "관리자메모",
   ];
 
@@ -98,6 +104,9 @@ async function handleExport(password: string, sector: string) {
     r.calculator_summary || "",
     r.note || "",
     r.utm_source || "",
+    r.assigned_to || "미배정",
+    r.estimated_amount || "",
+    r.follow_up_date || "",
     r.admin_memo || "",
   ]);
 
