@@ -482,33 +482,7 @@ export default function AdminPage() {
                   </div>
                 </div>
 
-                <div className="mt-3 flex gap-2 border-t border-border/70 pt-3">
-                  <input
-                    type="text"
-                    value={memoDrafts[row.id] ?? ""}
-                    onChange={(e) =>
-                      setMemoDrafts((prev) => ({ ...prev, [row.id]: e.target.value }))
-                    }
-                    placeholder="영업/현장확인 메모를 입력하세요..."
-                    className="flex-1 rounded-xl border border-border bg-background px-3 py-2 text-xs"
-                  />
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleUpdate(row.id, row.status, memoDrafts[row.id] ?? "")
-                    }
-                    className={`inline-flex items-center gap-1 rounded-xl px-3.5 py-2 text-xs font-bold text-white transition-colors ${
-                      savedId === row.id
-                        ? "bg-emerald-600"
-                        : "bg-foreground hover:opacity-90"
-                    }`}
-                  >
-                    <Save className="h-3.5 w-3.5" />
-                    <span>{savedId === row.id ? "저장됨 ✓" : "저장"}</span>
-                  </button>
-                </div>
-
-                {/* Collapsible CRM Panel: Assignee, Estimate/Schedule, Quick Logs & Timeline */}
+                {/* Collapsible CRM Panel (Unified: Assignee, Schedule, Quick Logs & Timeline) */}
                 <div className="mt-3 rounded-2xl border border-amber-200/80 bg-amber-50/40">
                   <button
                     type="button"
@@ -519,13 +493,18 @@ export default function AdminPage() {
                   >
                     <span className="flex flex-wrap items-center gap-2">
                       <FileText className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
-                      <span>상담 일지 · 담당/일정 관리</span>
+                      <span>담당 · 일정 · 상담 일지</span>
                       <span className="rounded-full bg-amber-200/80 px-2 py-0.5 text-[10px] font-extrabold text-amber-950">
                         {(row.consultation_logs || []).length}건
                       </span>
                       <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-primary">
-                        담당: {row.assigned_to || "미배정"}
+                        {row.assigned_to || "미배정"}
                       </span>
+                      {row.follow_up_date && (
+                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-900">
+                          실사 {row.follow_up_date}
+                        </span>
+                      )}
                     </span>
                     {openCrm[row.id] ? (
                       <ChevronUp className="h-4 w-4 text-muted-foreground" />
@@ -535,47 +514,42 @@ export default function AdminPage() {
                   </button>
 
                   {openCrm[row.id] && (
-                    <div className="space-y-4 border-t border-amber-200/70 p-4">
-                      {/* 1. Assignee */}
-                      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                        <label
-                          htmlFor={`assign-${row.id}`}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-foreground"
-                        >
-                          <UserCheck className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
-                          <span>담당자 지정</span>
-                        </label>
-                        <select
-                          id={`assign-${row.id}`}
-                          value={row.assigned_to || "미배정"}
-                          onChange={(e) => {
-                            const nextAssignee = e.target.value;
-                            const prevAssignee = row.assigned_to || "미배정";
-                            if (nextAssignee !== prevAssignee) {
-                              void handleAddLog(
-                                row,
-                                `담당자 배정 변경: ${prevAssignee} → ${nextAssignee}`,
-                                "system",
-                                { assigned_to: nextAssignee === "미배정" ? null : nextAssignee }
-                              );
-                            }
-                          }}
-                          className="w-full rounded-xl border border-border bg-white px-3 py-2 text-xs font-bold sm:w-56"
-                        >
-                          {ASSIGNEE_OPTIONS.map((name) => (
-                            <option key={name} value={name}>
-                              {name}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
+                    <div className="space-y-3.5 border-t border-amber-200/70 p-3.5 sm:p-4">
+                      {/* 1. Compact Assignee + Estimate + Follow-up Date */}
+                      <div className="grid gap-2 sm:grid-cols-12 sm:items-center">
+                        <div className="sm:col-span-4">
+                          <label htmlFor={`assign-${row.id}`} className="sr-only">
+                            담당자 지정
+                          </label>
+                          <div className="relative flex items-center">
+                            <UserCheck className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
+                            <select
+                              id={`assign-${row.id}`}
+                              value={row.assigned_to || "미배정"}
+                              onChange={(e) => {
+                                const nextAssignee = e.target.value;
+                                const prevAssignee = row.assigned_to || "미배정";
+                                if (nextAssignee !== prevAssignee) {
+                                  void handleAddLog(
+                                    row,
+                                    `담당자 배정: ${prevAssignee} → ${nextAssignee}`,
+                                    "system",
+                                    { assigned_to: nextAssignee === "미배정" ? null : nextAssignee }
+                                  );
+                                }
+                              }}
+                              className="w-full rounded-xl border border-border bg-white py-2 pr-2 pl-8 text-xs font-bold"
+                            >
+                              {ASSIGNEE_OPTIONS.map((name) => (
+                                <option key={name} value={name}>
+                                  담당: {name}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+                        </div>
 
-                      {/* 2. Estimate & Site Visit / Follow-up Date */}
-                      <div className="space-y-2">
-                        <p className="text-xs font-bold text-emerald-800">
-                          💵 견적·현장실사 일정 관리
-                        </p>
-                        <div className="grid gap-2 sm:grid-cols-2">
+                        <div className="sm:col-span-3">
                           <input
                             type="text"
                             value={estimateDrafts[row.id] ?? ""}
@@ -585,9 +559,12 @@ export default function AdminPage() {
                                 [row.id]: e.target.value,
                               }))
                             }
-                            placeholder="안내 견적/자부담 (예: 420만 원)"
-                            className="rounded-xl border border-border bg-white px-3 py-2 text-xs"
+                            placeholder="견적 (예: 420만)"
+                            className="w-full rounded-xl border border-border bg-white px-3 py-2 text-xs"
                           />
+                        </div>
+
+                        <div className="sm:col-span-3">
                           <input
                             type="date"
                             value={dateDrafts[row.id] ?? ""}
@@ -597,37 +574,44 @@ export default function AdminPage() {
                                 [row.id]: e.target.value,
                               }))
                             }
-                            aria-label="현장실사 또는 재연락 예정일"
-                            className="rounded-xl border border-border bg-white px-3 py-2 text-xs"
+                            aria-label="실사 또는 재연락 예정일"
+                            className="w-full rounded-xl border border-border bg-white px-2.5 py-2 text-xs"
                           />
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const est = (estimateDrafts[row.id] ?? "").trim();
-                            const dt = (dateDrafts[row.id] ?? "").trim();
-                            void handleAddLog(
-                              row,
-                              `견적·일정 저장 (${est || "견적 미입력"} / ${dt || "일정 미정"})`,
-                              "system",
-                              {
-                                estimated_amount: est || null,
-                                follow_up_date: dt || null,
-                              }
-                            );
-                          }}
-                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-foreground px-4 py-2.5 text-xs font-extrabold text-white hover:opacity-90"
-                        >
-                          <Save className="h-3.5 w-3.5" />
-                          <span>견적 · 실사일정 저장</span>
-                        </button>
+
+                        <div className="sm:col-span-2">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const est = (estimateDrafts[row.id] ?? "").trim();
+                              const dt = (dateDrafts[row.id] ?? "").trim();
+                              void handleAddLog(
+                                row,
+                                `견적·일정 저장 (${est || "미입력"} / ${dt || "미정"})`,
+                                "system",
+                                {
+                                  estimated_amount: est || null,
+                                  follow_up_date: dt || null,
+                                }
+                              );
+                            }}
+                            className={`inline-flex w-full items-center justify-center gap-1 rounded-xl px-3 py-2 text-xs font-bold text-white transition-colors ${
+                              savedId === row.id
+                                ? "bg-emerald-600"
+                                : "bg-foreground hover:opacity-90"
+                            }`}
+                          >
+                            <Save className="h-3.5 w-3.5" />
+                            <span>{savedId === row.id ? "저장됨 ✓" : "저장"}</span>
+                          </button>
+                        </div>
                       </div>
 
-                      {/* 3. Quick 1-Tap Consultation Logs */}
-                      <div className="space-y-2">
-                        <p className="inline-flex items-center gap-1 text-xs font-bold text-amber-900">
-                          <Zap className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
-                          <span>원터치 빠른 상담 기록</span>
+                      {/* 2. Quick 1-Tap Consultation Logs + Single Input */}
+                      <div className="space-y-2 border-t border-amber-200/60 pt-3">
+                        <p className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-900">
+                          <Zap className="h-3 w-3 text-amber-600" aria-hidden="true" />
+                          <span>원터치 빠른 기록</span>
                         </p>
                         <div className="flex flex-wrap gap-1.5">
                           {QUICK_LOG_TEMPLATES.map((tpl) => (
@@ -657,7 +641,7 @@ export default function AdminPage() {
                                 void handleAddLog(row, logDrafts[row.id] ?? "", "log");
                               }
                             }}
-                            placeholder="상담 내용 한 줄 입력 (작성자·시각 자동 기록)"
+                            placeholder="상담·메모 내용 한 줄 입력 (누구·언제 자동 기록)"
                             className="flex-1 rounded-xl border border-border bg-white px-3 py-2 text-xs"
                           />
                           <button
@@ -673,56 +657,42 @@ export default function AdminPage() {
                         </div>
                       </div>
 
-                      {/* 4. Consultation & Change Timeline */}
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between text-[11px]">
-                          <span className="font-bold text-foreground">
-                            📋 상담·변경 이력 타임라인
-                          </span>
-                          <span className="text-muted-foreground">
-                            ※ 최근 순 자동 누적
-                          </span>
-                        </div>
-                        <div className="max-h-60 space-y-2 overflow-y-auto pr-1">
-                          {(row.consultation_logs || []).length === 0 ? (
-                            <p className="rounded-xl bg-white/80 p-3 text-center text-[11px] text-muted-foreground">
-                              아직 기록된 상담 이력이 없습니다. 위 버튼이나 입력창으로 기록해 보세요.
-                            </p>
-                          ) : (
-                            (row.consultation_logs || []).map((log) => (
-                              <div
-                                key={log.id}
-                                className={`rounded-xl border p-2.5 text-xs ${
-                                  log.type === "system"
-                                    ? "border-sky-200 bg-sky-50/70"
-                                    : "border-border bg-white"
-                                }`}
-                              >
-                                <div className="flex items-center justify-between gap-2 text-[11px]">
-                                  <span className="flex items-center gap-1.5 font-bold text-foreground">
-                                    <span>{log.author}</span>
-                                    <span
-                                      className={`rounded px-1.5 py-0.5 text-[10px] font-extrabold ${
-                                        log.type === "system"
-                                          ? "bg-sky-200/70 text-sky-900"
-                                          : "bg-amber-100 text-amber-900"
-                                      }`}
-                                    >
-                                      {log.type === "system" ? "시스템" : "상담일지"}
-                                    </span>
+                      {/* 3. Timeline */}
+                      {(row.consultation_logs || []).length > 0 && (
+                        <div className="max-h-52 space-y-1.5 overflow-y-auto border-t border-amber-200/60 pt-2.5 pr-1">
+                          {(row.consultation_logs || []).map((log) => (
+                            <div
+                              key={log.id}
+                              className={`rounded-xl border px-3 py-2 text-xs ${
+                                log.type === "system"
+                                  ? "border-sky-200 bg-sky-50/70"
+                                  : "border-border bg-white"
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-2 text-[11px]">
+                                <span className="flex items-center gap-1.5 font-bold text-foreground">
+                                  <span>{log.author}</span>
+                                  <span
+                                    className={`rounded px-1.5 py-0.5 text-[10px] font-extrabold ${
+                                      log.type === "system"
+                                        ? "bg-sky-200/70 text-sky-900"
+                                        : "bg-amber-100 text-amber-900"
+                                    }`}
+                                  >
+                                    {log.type === "system" ? "시스템" : "상담"}
                                   </span>
-                                  <span className="text-[10px] text-muted-foreground">
-                                    {new Date(log.created_at).toLocaleString("ko-KR")}
-                                  </span>
-                                </div>
-                                <p className="mt-1 text-xs text-foreground/90">
-                                  {log.content}
-                                </p>
+                                </span>
+                                <span className="text-[10px] text-muted-foreground">
+                                  {new Date(log.created_at).toLocaleString("ko-KR")}
+                                </span>
                               </div>
-                            ))
-                          )}
+                              <p className="mt-1 text-xs text-foreground/90">
+                                {log.content}
+                              </p>
+                            </div>
+                          ))}
                         </div>
-                      </div>
+                      )}
                     </div>
                   )}
                 </div>
