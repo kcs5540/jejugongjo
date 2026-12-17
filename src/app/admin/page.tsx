@@ -58,6 +58,7 @@ export default function AdminPage() {
   const [filterSector, setFilterSector] = useState<string>("all");
   const [error, setError] = useState("");
   const [memoDrafts, setMemoDrafts] = useState<Record<string, string>>({});
+  const [savedId, setSavedId] = useState<string | null>(null);
   const [isKakaoInApp, setIsKakaoInApp] = useState(false);
   const [isAndroid, setIsAndroid] = useState(false);
 
@@ -123,6 +124,10 @@ export default function AdminPage() {
           row.id === id ? { ...row, status, admin_memo: adminMemo } : row
         )
       );
+      setSavedId(id);
+      setTimeout(() => {
+        setSavedId((cur) => (cur === id ? null : cur));
+      }, 1500);
     }
   };
 
@@ -348,25 +353,37 @@ export default function AdminPage() {
                     )}
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    <select
-                      value={row.status}
-                      onChange={(e) =>
-                        handleUpdate(
-                          row.id,
-                          e.target.value as ConsultRow["status"],
-                          memoDrafts[row.id] ?? ""
-                        )
-                      }
-                      aria-label="진행 상태 변경"
-                      className="rounded-xl border border-border bg-background px-3 py-2 text-xs font-bold"
-                    >
-                      {STATUS_OPTIONS.map((opt) => (
-                        <option key={opt.value} value={opt.value}>
+                  <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="진행 상태 변경">
+                    {STATUS_OPTIONS.map((opt) => {
+                      const isCurrent = row.status === opt.value;
+                      const activeColor =
+                        opt.value === "new"
+                          ? "border-red-600 bg-red-600 text-white"
+                          : opt.value === "contacted"
+                            ? "border-blue-600 bg-blue-600 text-white"
+                            : opt.value === "site_visit"
+                              ? "border-primary bg-primary text-white"
+                              : opt.value === "contracted"
+                                ? "border-emerald-600 bg-emerald-600 text-white"
+                                : "border-slate-600 bg-slate-600 text-white";
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          onClick={() =>
+                            handleUpdate(row.id, opt.value, memoDrafts[row.id] ?? "")
+                          }
+                          aria-pressed={isCurrent}
+                          className={`rounded-xl border px-2.5 py-1.5 text-xs font-bold transition-all ${
+                            isCurrent
+                              ? `${activeColor} shadow-xs`
+                              : "border-border bg-background text-foreground/70 hover:bg-muted"
+                          }`}
+                        >
                           {opt.label}
-                        </option>
-                      ))}
-                    </select>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
@@ -385,10 +402,14 @@ export default function AdminPage() {
                     onClick={() =>
                       handleUpdate(row.id, row.status, memoDrafts[row.id] ?? "")
                     }
-                    className="inline-flex items-center gap-1 rounded-xl bg-foreground px-3.5 py-2 text-xs font-bold text-white hover:opacity-90"
+                    className={`inline-flex items-center gap-1 rounded-xl px-3.5 py-2 text-xs font-bold text-white transition-colors ${
+                      savedId === row.id
+                        ? "bg-emerald-600"
+                        : "bg-foreground hover:opacity-90"
+                    }`}
                   >
                     <Save className="h-3.5 w-3.5" />
-                    <span>저장</span>
+                    <span>{savedId === row.id ? "저장됨 ✓" : "저장"}</span>
                   </button>
                 </div>
               </div>
