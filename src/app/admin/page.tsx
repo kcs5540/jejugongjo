@@ -10,10 +10,12 @@ import {
   ExternalLink,
   FileText,
   Lock,
+  Pencil,
   RefreshCw,
   Save,
   Send,
   ShieldCheck,
+  Trash2,
   UserCheck,
   Zap,
 } from "lucide-react";
@@ -97,6 +99,11 @@ export default function AdminPage() {
   const [dateDrafts, setDateDrafts] = useState<Record<string, string>>({});
   const [logDrafts, setLogDrafts] = useState<Record<string, string>>({});
   const [openCrm, setOpenCrm] = useState<Record<string, boolean>>({});
+  const [editingLog, setEditingLog] = useState<{
+    rowId: string;
+    logId: string;
+    text: string;
+  } | null>(null);
   const [savedId, setSavedId] = useState<string | null>(null);
   const [isKakaoInApp, setIsKakaoInApp] = useState(false);
   const [isAndroid, setIsAndroid] = useState(false);
@@ -223,6 +230,37 @@ export default function AdminPage() {
     });
     if (ok && type === "log") {
       setLogDrafts((prev) => ({ ...prev, [row.id]: "" }));
+    }
+  };
+
+  const handleSaveEditedLog = async (row: ConsultRow, logId: string, nextText: string) => {
+    const trimmed = nextText.trim();
+    if (!trimmed) return;
+    const nextLogs = (row.consultation_logs || []).map((l) =>
+      l.id === logId ? { ...l, content: trimmed } : l
+    );
+    const ok = await patchConsult(row.id, { consultation_logs: nextLogs });
+    if (ok) {
+      setEditingLog(null);
+    }
+  };
+
+  const handleDeleteLog = async (row: ConsultRow, logId: string) => {
+    if (!confirm("이 상담 기록을 삭제하시겠습니까?")) return;
+    const nextLogs = (row.consultation_logs || []).filter((l) => l.id !== logId);
+    await patchConsult(row.id, { consultation_logs: nextLogs });
+  };
+
+  const handleDeleteConsult = async (row: ConsultRow) => {
+    if (!confirm(`'${row.name}' 상담 접수 내역을 완전히 삭제하시겠습니까?`)) return;
+    const res = await fetch(`/api/admin/consults?id=${encodeURIComponent(row.id)}`, {
+      method: "DELETE",
+      headers: { "x-admin-password": password },
+    });
+    if (res.ok) {
+      setItems((prev) => prev.filter((item) => item.id !== row.id));
+    } else {
+      alert("삭제 중 오류가 발생했습니다.");
     }
   };
 
@@ -723,18 +761,87 @@ export default function AdminPage() {
                                       {log.type === "system" ? "시스템" : "상담"}
                                     </span>
                                   </span>
-                                  <span className="text-[10px] text-muted-foreground">
-                                    {new Date(log.created_at).toLocaleString("ko-KR")}
+                                  <span className="flex items-center gap-2">
+                                    <span className="text-[10px] text-muted-foreground">
+                                      {new Date(log.created_at).toLocaleString("ko-KR")}
+                                    </span>
+                                    {log.type === "log" && (
+                                      <span className="inline-flex items-center gap-1">
+                                        <button
+                                          type="button"
+                                          onClick={() =>
+                                            setEditingLog({
+                                              rowId: row.id,
+                                              logId: log.id,
+                                              text: log.content,
+                                            })
+                                          }
+                                          title="상담 기록 수정"
+                                          className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                                        >
+                                          <Pencil className="h-3 w-3" />
+                                        </button>
+                                        <button
+                                          type="button"
+                                          onClick={() => void handleDeleteLog(row, log.id)}
+                                          title="상담 기록 삭제"
+                                          className="rounded p-1 text-muted-foreground hover:bg-red-50 hover:text-red-600"
+                                        >
+                                          <Trash2 className="h-3 w-3" />
+                                        </button>
+                                      </span>
+                                    )}
                                   </span>
                                 </div>
-                                <p className="mt-1 text-xs text-foreground/90">
-                                  {log.content}
-                                </p>
+                                {editingLog?.rowId === row.id && editingLog?.logId === log.id ? (
+                                  <div className="mt-1.5 flex gap-1.5">
+                                    <input
+                                      type="text"
+                                      value={editingLog.text}
+                                      onChange={(e) =>
+                                        setEditingLog((prev) =>
+                                          prev ? { ...prev, text: e.target.value } : null
+                                        )
+                                      }
+                                      className="flex-1 rounded-lg border border-border bg-white px-2.5 py-1 text-xs"
+                                    />
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        void handleSaveEditedLog(row, log.id, editingLog.text)
+                                      }
+                                      className="rounded-lg bg-primary px-2.5 py-1 text-[11px] font-bold text-white"
+                                    >
+                                      저장
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => setEditingLog(null)}
+                                      className="rounded-lg border border-border bg-white px-2.5 py-1 text-[11px] font-semibold text-muted-foreground"
+                                    >
+                                      취소
+                                    </button>
+                                  </div>
+                                ) : (
+                                  <p className="mt-1 text-xs text-foreground/90">
+                                    {log.content}
+                                  </p>
+                                )}
                               </div>
                             ))}
                           </div>
                         </div>
                       )}
+                      <div className="flex justify-end pt-1">
+                        <button
+                          type="button"
+                          onClick={() => void handleDeleteConsult(row)}
+                          className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-red-600/80 hover:bg-red-50 hover:text-red-700"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                          <span>이 상담 내역 삭제</span>
+                        </button>
+                      </div>
                     </div>
                   )}
                 </div>
