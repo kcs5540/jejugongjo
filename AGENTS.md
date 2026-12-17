@@ -15,3 +15,6 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Project Master Context
+- Always read `COMPANY_ASSETS.md` at the project root first for verified company info, all 6 official URLs, 2027 LG program specs, wording rules (`상담 접수` instead of `신청`), and active checklists. Update `COMPANY_ASSETS.md` whenever channels, contracts, or assets change (never store secrets/passwords there).
