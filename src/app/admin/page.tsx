@@ -637,24 +637,12 @@ export default function AdminPage() {
                         </div>
                       </div>
 
-                      {/* Zone 2: Quick 1-Tap Consultation Logs + Single Input */}
-                      <div className="space-y-2 rounded-xl border border-amber-200 bg-amber-50/60 p-3">
+                      {/* Zone 2: Direct Log Input (Top) + Quick Auto-Entry Examples (Bottom) */}
+                      <div className="space-y-2.5 rounded-xl border border-amber-200 bg-amber-50/60 p-3">
                         <p className="inline-flex items-center gap-1 text-[11px] font-extrabold text-amber-900">
                           <Zap className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
-                          <span>2. 원터치 빠른 상담 기록</span>
+                          <span>2. 상담 · 메모 기록</span>
                         </p>
-                        <div className="flex flex-wrap gap-1.5">
-                          {QUICK_LOG_TEMPLATES.map((tpl) => (
-                            <button
-                              key={tpl}
-                              type="button"
-                              onClick={() => void handleAddLog(row, tpl, "log")}
-                              className="rounded-lg border border-amber-200/80 bg-white px-2.5 py-1.5 text-[11px] font-bold text-foreground/85 hover:border-amber-500 hover:text-amber-900"
-                            >
-                              + {tpl}
-                            </button>
-                          ))}
-                        </div>
                         <div className="flex gap-2">
                           <input
                             type="text"
@@ -684,6 +672,23 @@ export default function AdminPage() {
                             <Send className="h-3.5 w-3.5" />
                             <span>기록</span>
                           </button>
+                        </div>
+                        <div className="space-y-1.5 pt-0.5">
+                          <p className="text-[11px] font-bold text-amber-900/80">
+                            자동입력 예시 <span className="font-medium text-muted-foreground">(누르면 바로 기록됩니다)</span>
+                          </p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {QUICK_LOG_TEMPLATES.map((tpl) => (
+                              <button
+                                key={tpl}
+                                type="button"
+                                onClick={() => void handleAddLog(row, tpl, "log")}
+                                className="rounded-lg border border-amber-200/80 bg-white px-2.5 py-1.5 text-[11px] font-bold text-foreground/85 hover:border-amber-500 hover:text-amber-900"
+                              >
+                                + {tpl}
+                              </button>
+                            ))}
+                          </div>
                         </div>
                       </div>
 
