@@ -293,7 +293,11 @@ export default function AdminPage() {
 
         {/* List */}
         <div className="mt-5 space-y-3">
-          {filtered.length === 0 ? (
+          {loading && items.length === 0 ? (
+            <div className="rounded-2xl border border-border bg-card p-10 text-center text-sm font-semibold text-muted-foreground">
+              상담 접수 내역을 불러오는 중입니다...
+            </div>
+          ) : filtered.length === 0 ? (
             <div className="rounded-2xl border border-border bg-card p-10 text-center text-sm text-muted-foreground">
               아직 접수된 상담 내역이 없습니다.
             </div>
