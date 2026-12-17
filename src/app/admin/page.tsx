@@ -17,7 +17,6 @@ import {
   ShieldCheck,
   Trash2,
   UserCheck,
-  Zap,
 } from "lucide-react";
 
 interface ConsultLogItem {
@@ -677,9 +676,8 @@ export default function AdminPage() {
 
                       {/* Zone 2: Direct Log Input (Top) + Quick Auto-Entry Examples (Bottom) */}
                       <div className="space-y-2.5 rounded-xl border border-amber-200 bg-amber-50/60 p-3">
-                        <p className="inline-flex items-center gap-1 text-[11px] font-extrabold text-amber-900">
-                          <Zap className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
-                          <span>2. 상담 · 메모 기록</span>
+                        <p className="text-[11px] font-extrabold text-amber-900">
+                          2. 상담 · 메모 기록
                         </p>
                         <div className="flex gap-2">
                           <input
