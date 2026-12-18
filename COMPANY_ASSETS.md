@@ -71,3 +71,4 @@
 - [ ] 정식 오픈 시 `[테스트]` 10건 삭제 및 `/admin` 비밀번호 잠금(`REQUIRE_ADMIN_AUTH = true`) 복구
 - [ ] 제주공조 카카오 채널 관리자 초대 수락 후 챗봇 메뉴(`주택히트펌프 상담접수` 등) → `jejugongjo.vercel.app` 연결
 - [ ] 1주차 쇼츠/릴스 1편 + 네이버 블로그 1편 제작 및 발행
+  - `2026-12-18`: 1주차 브랜드 신뢰 쇼츠 패키지 제작 완료 (`shorts/shorts_20261218_jejugongjo_brand/`, 모바일 발행기 `https://jejugongjo.vercel.app/docs/latest_shorts.html`)
