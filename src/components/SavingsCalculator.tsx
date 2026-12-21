@@ -284,7 +284,7 @@ export function SavingsCalculator({
                 <p className="mt-3 rounded-xl bg-muted/70 p-3 text-xs leading-relaxed text-muted-foreground">
                   {selectedSector === "commercial"
                     ? "소상공인 에너지효율향상 지원사업은 업종 제한이 없어 숙박업소·상가도 공기열 포함 시 최대 1.5억 원(70%) 한도로 검토 가능합니다."
-                    : "사회복지시설은 시설 인가 유형 및 해당 연도 복지시설 난방전기화 공고에 맞춰 본사에서 최적 보조금 트랙을 안내해 드립니다."}
+                    : "사회복지시설은 시설 인가 유형 및 해당 연도 복지시설 난방전기화 공고에 맞춰 (주)제주공조에서 최적 보조금 트랙을 안내해 드립니다."}
                 </p>
               </div>
             )}
@@ -407,7 +407,7 @@ export function SavingsCalculator({
                     <span>
                       {selectedSector === "commercial"
                         ? "기존 등유·LPG 보일러 대비 난방·급탕비 약 50~70% 절감 및 2년 내외 투자비 회수 기대"
-                        : "32년차 건설업 등록 본사가 시설 인가 조건에 맞는 보조금 공고 적용 여부를 직접 검토합니다."}
+                        : "32년차 건설업 등록 기업 (주)제주공조가 시설 인가 조건에 맞는 보조금 공고 적용 여부를 직접 검토합니다."}
                     </span>
                   </p>
                 </div>

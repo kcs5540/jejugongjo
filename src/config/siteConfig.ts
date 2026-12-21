@@ -11,7 +11,7 @@ export const SITE_CONFIG = {
     constructionLicense: "건설업 등록 전문시공기업",
     awardBadge: "2026 제주 난방전기화사업 종합 1위",
     awardDetail: "LG전자 공식 컨소시엄 · 최다 물량 시공",
-    teamName: "본사 공식 히트펌프·가온 사업부",
+    teamName: "공식 히트펌프·가온 사업부",
     ceoName: "박혜영",
     operationsLead: "변재원",
     businessNumber: "616-81-14666",
@@ -21,7 +21,7 @@ export const SITE_CONFIG = {
     email: "jj1995@hanmail.net",
   },
   contact: {
-    label: "본사 대표전화",
+    label: "대표전화",
     phoneDisplay: "064-745-9977",
     phoneHref: "tel:0647459977",
     mobileDisplay: "010-9040-3493",
@@ -34,6 +34,7 @@ export const SITE_CONFIG = {
     lgPreSurveyUrl: "https://b2bmkt.lge.co.kr/LP=17440",
     officialBlogUrl: "https://blog.naver.com/benji9999/224515148558",
     naverPlaceUrl: "https://naver.me/GRoqcUs1",
+    youtubeUrl: "https://www.youtube.com/@제주공조",
   },
   // 10_제안서_우리집_난방전기화.pdf 기준 (2026 기준 · 2027 공고 확정 시 변동 가능)
   residential2027: {
@@ -51,8 +52,8 @@ export const SITE_CONFIG = {
     competitorRetention: "81%",
     maxWaterTemp: "65℃",
     productSpec: "LG 일체형 시스템보일러 (12·14·16kW) + 축열조(300~500L)",
-    warrantyInstall: "시공 품질 무상 3년 (협약 1년의 3배)",
-    warrantyParts: "핵심 부품 무상 4년 (제품 전체 2년)",
+    warrantyInstall: "LG전자 공식시스템전문점 책임 시공 및 사후관리",
+    warrantyParts: "제주 상주 엔지니어 65명 · 48시간 내 신속 조치",
     asResponse: "48시간 내 조치 완료 (3년 평균 1.4일)",
     jejuEngineers: "제주 A/S 엔지니어 65명 · 설치 전문인력 300명+",
   },
@@ -78,7 +79,7 @@ export const SITE_CONFIG = {
     selectionRule: "점수순 선정 (70점 이상 · 선정 가능성 90% 이상 · 접수 단 2주)",
   },
   seo: {
-    title: "(주)제주공조 본사 공식 | 2027 LG 히트펌프 난방전기화 · 가온하우스 지원 상담",
+    title: "(주)제주공조 공식 | 2027 LG 히트펌프 난방전기화 · 가온하우스 지원 상담",
     description:
       "2026 제주 난방전기화 종합 1위 · LG전자 32년차 공식시스템전문점 (주)제주공조. 주택용 최대 980만 원(월 35만 무이자) 및 농업용 가온하우스·소상공인 최대 1.5억 원(70%) 지원사업 무료 사전 상담 064-745-9977.",
     url: "https://jejugongjo.vercel.app",

@@ -86,7 +86,7 @@ function getLocalFallbackReply(message: string): string {
       "주택용 난방전기화 사업은 **태양광이 없어도** 등유·LPG·심야전기·화목보일러를 쓰는 제주 단독주택 소유주·세대주라면 상담 가능합니다.\n\n" +
       "• **필수 조건**: 건축물대장상 단독주택(연립 불가) · 소유주/세대주 · 데이터 연동 동의\n" +
       "• **지원 한도**: 1대당 최대 980만 원(70%) 지원, 주택당 최대 2대 선착순\n" +
-      `• 본사 무료 상담: ${SITE_CONFIG.contact.phoneDisplay}`
+      `• 무료 상담 접수: ${SITE_CONFIG.contact.phoneDisplay}`
     );
   }
 
@@ -96,7 +96,7 @@ function getLocalFallbackReply(message: string): string {
       "히트펌프는 **일반용 전기요금(누진제 없음)**을 선택할 수 있어 한겨울에 많이 써도 단가가 오르지 않습니다.\n\n" +
       "• **등유 1드럼(223L) 집 기준**: 등유 32.3만 원 · LPG 41만 원 → **히트펌프 일반용 약 9만 원** (월 23.3만 원 절약)\n" +
       "• **여름철 온수만 사용 시**: 월 약 3.8만 원 (등유 5.9만 · LPG 7.5만)\n" +
-      `정확한 계약 전력과 설치 위치는 무료 현장 확인 시 본사 팀이 점검해 드립니다. (${SITE_CONFIG.contact.phoneDisplay})`
+      `정확한 계약 전력과 설치 위치는 무료 현장 확인 시 (주)제주공조가 점검해 드립니다. (${SITE_CONFIG.contact.phoneDisplay})`
     );
   }
 
@@ -104,9 +104,9 @@ function getLocalFallbackReply(message: string): string {
   if (q.includes("서류") || q.includes("절차") || q.includes("방법") || q.includes("언제") || q.includes("일정") || q.includes("선착순") || q.includes("점수")) {
     return (
       "**진행 절차 및 일정 안내**:\n\n" +
-      "1. **주택용 (선착순)**: 사전 상담 및 서류 준비 → 지자체 방문 접수(주민) → 선정 후 90일 이내 설치 → 보조금 정산(위임장 작성 시 LG/본사 진행)\n" +
+      "1. **주택용 (선착순)**: 사전 상담 및 서류 준비 → 지자체 방문 접수(주민) → 선정 후 90일 이내 설치 → 보조금 정산(위임장 작성 시 대행 가능)\n" +
       "2. **가온하우스 (점수순)**: 접수 기간이 **단 2주**이므로 늦어도 **2월 초까지** 견적 의뢰 + 사업자등록·소상공인확인서(☏1357) 준비 필수\n" +
-      `• 본사 무료 상담 접수: ${SITE_CONFIG.contact.phoneDisplay}`
+      `• 무료 상담 접수: ${SITE_CONFIG.contact.phoneDisplay}`
     );
   }
 
@@ -114,7 +114,7 @@ function getLocalFallbackReply(message: string): string {
   if (q.includes("소상공인") || q.includes("호텔") || q.includes("모텔") || q.includes("펜션") || q.includes("숙박") || q.includes("상가")) {
     return (
       "한국에너지공단 소상공인 에너지효율향상 지원사업은 **업종 제한이 없어** 호텔·모텔·펜션 등 숙박업소도 공기열 포함 시 최대 1.5억 원(70%) 지원 검토가 가능합니다.\n\n" +
-      `아래 무료 상담 접수 폼이나 본사 대표전화(${SITE_CONFIG.contact.phoneDisplay})로 객실 수와 보일러 용량을 알려주세요!`
+      `아래 무료 상담 접수 폼이나 대표전화(${SITE_CONFIG.contact.phoneDisplay})로 객실 수와 보일러 용량을 알려주세요!`
     );
   }
 
@@ -122,7 +122,7 @@ function getLocalFallbackReply(message: string): string {
   if (q.includes("복지") || q.includes("경로당") || q.includes("요양") || q.includes("시설")) {
     return (
       "사회복지시설(경로당·요양원·복지관 등)은 시설 규모와 인가 유형에 맞춘 별도 복지시설 난방전기화 트랙으로 안내해 드립니다.\n\n" +
-      `LG전자 32년차 공식시스템전문점 ${SITE_CONFIG.company.name} 본사(${SITE_CONFIG.contact.phoneDisplay})로 연락주시면 맞춤 설계를 도와드립니다.`
+      `LG전자 32년차 공식시스템전문점 ${SITE_CONFIG.company.name}(${SITE_CONFIG.contact.phoneDisplay})로 연락주시면 맞춤 설계를 도와드립니다.`
     );
   }
 
@@ -157,7 +157,7 @@ export async function POST(request: Request) {
     }
 
     const systemPrompt =
-      `너는 2026 제주 난방전기화 종합 1위이자 1995년 설립 LG전자 32년차 공식시스템전문점 '${SITE_CONFIG.company.name}' 본사(대표전화 ${SITE_CONFIG.contact.phoneDisplay}, 제주시 연삼로 92)의 24시 AI 상담 도우미다. ` +
+      `너는 2026 제주 난방전기화 종합 1위이자 1995년 설립 LG전자 32년차 공식시스템전문점 '${SITE_CONFIG.company.name}'(대표전화 ${SITE_CONFIG.contact.phoneDisplay}, 제주시 연삼로 92)의 24시 AI 상담 도우미다. ` +
       "반드시 아래 2026년 사업 기준(2027년 공고 확정 시 변동 가능)에 맞춰 정확하고 간결하게 안내하고, '신청' 대신 '상담 신청' 또는 '상담 접수' 표현을 사용하라: " +
       "1) 주택용: 단독주택(연립 불가), 태양광 무관, 최대 1,400만 원 기준 정부지원 980만 원(70%), 자부담 420만 원(12개월 무이자 월 35만 원), 12·14·16kW LG 일체형 시스템보일러, 시공 3년·핵심부품 4년 무상, 제주 엔지니어 65명·48시간 조치. 등유 1드럼(32.3만) 대비 히트펌프 일반용 약 9만 원(72%↓). " +
       "2) 가온하우스(농업용): 한국에너지공단 소상공인 에너지효율향상 지원사업(면세농가도 사업자등록+소상공인확인서로 가능, 업종 제한 없음), 설치비 70% 이내(공기열 포함 최대 1.5억, 멀티V만 3,000만), 평당 연 35,000원→11,000원(1,000평 연 2,400만 절감), 10년 구독 월 약 51만 원(매달 약 149만 남음), 점수순(접수 2주, 2월 초 준비). " +
@@ -204,7 +204,7 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({
       reply:
-        `잠시 연결이 원활하지 않습니다. 본사 대표전화(${SITE_CONFIG.contact.phoneDisplay})로 연락 주시면 바로 안내해 드리겠습니다.`,
+        `잠시 연결이 원활하지 않습니다. 대표전화(${SITE_CONFIG.contact.phoneDisplay})로 연락 주시면 바로 안내해 드리겠습니다.`,
       source: "error-fallback",
     });
   }

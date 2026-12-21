@@ -68,7 +68,7 @@ export function HeroShortsSection({
     welfare: {
       badge: "④ 사회복지시설 · 전용 지원 트랙",
       title: "경로당·요양원·복지관 365일 따뜻한 무공해 난방",
-      sub: "32년차 건설업 등록 본사 (주)제주공조 책임 시공·사후관리",
+      sub: "32년차 건설업 등록 기업 (주)제주공조 책임 시공·사후관리",
     },
   };
 
@@ -127,7 +127,7 @@ export function HeroShortsSection({
             <strong className="text-white">LG 히트펌프</strong>로 교체하세요.
             설치비 최대 <strong className="text-amber-300">70%</strong> 지원부터
             서류 준비·사후관리까지{" "}
-            <strong className="text-white">(주)제주공조 본사</strong>가 직접 책임집니다.
+            <strong className="text-white">(주)제주공조</strong>가 직접 책임집니다.
           </p>
 
           {/* 4 Key Metrics — clean minimal glass grid */}
@@ -161,7 +161,7 @@ export function HeroShortsSection({
               className="btn-premium inline-flex items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-5 py-4 text-sm font-bold text-white backdrop-blur-sm hover:bg-white/18 sm:text-base"
             >
               <PhoneCall className="h-4 w-4 text-amber-300" aria-hidden="true" />
-              <span>본사 직통 {SITE_CONFIG.contact.phoneDisplay}</span>
+              <span>직통 상담 {SITE_CONFIG.contact.phoneDisplay}</span>
             </a>
           </div>
 

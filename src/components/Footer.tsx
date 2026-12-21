@@ -49,7 +49,7 @@ export function Footer() {
               </div>
               <div className="flex flex-wrap gap-x-4 gap-y-1">
                 <div>
-                  <dt className="inline font-semibold text-white/90">본사 대표전화: </dt>
+                  <dt className="inline font-semibold text-white/90">대표전화: </dt>
                   <dd className="inline font-bold text-white">
                     {SITE_CONFIG.contact.phoneDisplay}
                   </dd>
@@ -68,13 +68,13 @@ export function Footer() {
 
           <div className="space-y-3 md:max-w-xs">
             <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-xs leading-relaxed text-white/75">
-              <p className="font-bold text-white">본사 공식 상담 &amp; 취급 품목 안내</p>
+              <p className="font-bold text-white">(주)제주공조 공식 상담 &amp; 취급 품목 안내</p>
               <p className="mt-1">
                 히트펌프·가온하우스 외에도{" "}
                 <strong className="text-white">
                   {SITE_CONFIG.futureExpansion.otherProducts.slice(0, 3).join(" · ")}
                 </strong>{" "}
-                등 LG 전 품목을 본사에서 직접 설계·시공합니다.
+                등 LG 전 품목을 (주)제주공조에서 직접 설계·시공합니다.
               </p>
               <div className="mt-3.5 grid grid-cols-2 gap-2">
                 <a

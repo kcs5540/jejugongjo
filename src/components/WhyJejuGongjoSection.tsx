@@ -16,8 +16,8 @@ import {
 import { SITE_CONFIG } from "@/config/siteConfig";
 
 const TRUST_METRICS = [
-  { icon: ShieldCheck, value: "3년", label: "시공 품질 무상보증", sub: "배관·축열조 하자 (협약의 3배)" },
-  { icon: Award, value: "4년", label: "핵심 부품 무상보증", sub: "압축기 등 (제품 전체 2년)" },
+  { icon: ShieldCheck, value: "32년차", label: "LG전자 공식전문점", sub: "1995년 설립 · 건설업 등록 기업" },
+  { icon: Award, value: "종합 1위", label: "2026 제주 난방전기화", sub: "사전 답사부터 서류·사후관리까지" },
   { icon: Clock, value: "48시간", label: "이내 신속 조치 완료", sub: "24시간 접수 · 3년 평균 1.4일" },
   { icon: Users, value: "65명", label: "제주 A/S 엔지니어", sub: "주요 부품 제주 센터 사전 보관" },
 ];
@@ -57,7 +57,7 @@ const OFFICIAL_STEPS = [
   {
     step: "STEP 01",
     icon: ClipboardCheck,
-    title: "본사 사전 상담 접수",
+    title: "전문점 사전 상담 접수",
     desc: "064-745-9977 또는 아래 상담 폼 접수 시 면적·기존 보일러·지원 대상을 즉시 확인해 드립니다.",
   },
   {
@@ -106,7 +106,7 @@ export function WhyJejuGongjoSection() {
               설치보다 중요한 것은 그 다음입니다
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
-              32년차 건설업 등록 본사 <strong className="text-white">(주)제주공조</strong>와
+              32년차 건설업 등록 기업 <strong className="text-white">(주)제주공조</strong>와
               제주 A/S 엔지니어 65명이 보증부터 사후관리까지 끝까지 책임집니다.
             </p>
           </div>
@@ -390,7 +390,7 @@ export function WhyJejuGongjoSection() {
       <div className="mt-14 rounded-3xl bg-white p-6 shadow-sm sm:p-10">
         <div className="flex flex-col justify-between gap-2 border-b border-border/60 pb-5 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-extrabold text-accent">복잡한 서류와 정산은 본사가 돕습니다</p>
+            <p className="text-xs font-extrabold text-accent">복잡한 서류와 정산은 (주)제주공조가 돕습니다</p>
             <h3 className="mt-1 text-xl font-extrabold text-foreground sm:text-2xl">
               사전 상담부터 설치·보조금 정산까지 4단계
             </h3>

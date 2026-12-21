@@ -82,7 +82,7 @@ export function Header() {
           </a>
           <a
             href={SITE_CONFIG.contact.phoneHref}
-            aria-label={`본사 전화 ${SITE_CONFIG.contact.phoneDisplay}`}
+            aria-label={`대표전화 ${SITE_CONFIG.contact.phoneDisplay}`}
             className="btn-premium inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-primary/20 bg-white px-2 py-1.5 text-[11px] font-bold text-primary shadow-xs hover:bg-muted sm:gap-1.5 sm:rounded-xl sm:px-3.5 sm:py-2 sm:text-sm"
           >
             <Phone className="h-3 w-3 shrink-0 text-accent sm:h-3.5 sm:w-3.5" aria-hidden="true" />

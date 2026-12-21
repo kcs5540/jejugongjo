@@ -108,7 +108,7 @@ export function ConsultFormSection({
         setSubmitted(true);
       }
     } catch {
-      setError("네트워크 오류가 발생했습니다. 본사 대표전화(064-745-9977)로 연락 부탁드립니다.");
+      setError("네트워크 오류가 발생했습니다. 대표전화(064-745-9977)로 연락 부탁드립니다.");
     } finally {
       setSubmitting(false);
     }
@@ -122,7 +122,7 @@ export function ConsultFormSection({
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-amber-300">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             <span>
-              {SITE_CONFIG.company.name} 본사 공식 상담 접수 · {SITE_CONFIG.company.address}
+              {SITE_CONFIG.company.name} 공식 상담 접수 · {SITE_CONFIG.company.address}
             </span>
           </div>
           <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
@@ -130,7 +130,7 @@ export function ConsultFormSection({
           </h2>
           <p className="mt-2 text-sm text-white/80">
             상담은 무료이며 접수해도 설치 의무는 없습니다. 면적과 기존 보일러를 남겨주시면{" "}
-            <strong className="text-white">대상 여부·지원금·자부담(무이자/구독)</strong>을 본사 팀이
+            <strong className="text-white">대상 여부·지원금·자부담(무이자/구독)</strong>을 전문 상담팀이
             직접 계산해 안내해 드립니다.
           </p>
 
@@ -145,7 +145,7 @@ export function ConsultFormSection({
                 </div>
                 <div>
                   <p className="text-[11px] font-semibold text-white/75">
-                    {SITE_CONFIG.company.name} 본사 대표전화
+                    {SITE_CONFIG.company.name} 대표전화
                   </p>
                   <p className="text-lg font-extrabold tracking-tight text-white">
                     {SITE_CONFIG.contact.phoneDisplay}
@@ -183,11 +183,11 @@ export function ConsultFormSection({
                 <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
               </div>
               <h3 className="mt-4 text-xl font-extrabold text-foreground">
-                본사 무료 상담 접수가 완료되었습니다
+                무료 상담 접수가 완료되었습니다
               </h3>
               <p className="mt-2 text-sm text-muted-foreground">
                 <strong>{name}</strong>님 ({phone})의 상담 요청이{" "}
-                <strong>{SITE_CONFIG.company.name} 본사 상담팀</strong>에 안전하게 등록되었습니다.
+                <strong>{SITE_CONFIG.company.name} 상담팀</strong>에 안전하게 등록되었습니다.
                 접수 순서대로 빠르게 연락드리겠습니다.
               </p>
               <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
@@ -196,7 +196,7 @@ export function ConsultFormSection({
                   className="btn-premium inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white"
                 >
                   <PhoneCall className="h-4 w-4" aria-hidden="true" />
-                  <span>본사 바로 전화하기 ({SITE_CONFIG.contact.phoneDisplay})</span>
+                  <span>바로 전화 상담하기 ({SITE_CONFIG.contact.phoneDisplay})</span>
                 </a>
                 <button
                   type="button"

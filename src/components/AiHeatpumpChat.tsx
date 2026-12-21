@@ -72,7 +72,7 @@ export function AiHeatpumpChat() {
         {
           id: Date.now() + 1,
           role: "assistant",
-          text: `일시적인 연결 지연이 발생했습니다. 본사 대표전화(${SITE_CONFIG.contact.phoneDisplay}) 또는 아래 무료 상담 접수 폼을 이용해 주세요.`,
+          text: `일시적인 연결 지연이 발생했습니다. 대표전화(${SITE_CONFIG.contact.phoneDisplay}) 또는 아래 무료 상담 접수 폼을 이용해 주세요.`,
         },
       ]);
     } finally {
@@ -103,7 +103,7 @@ export function AiHeatpumpChat() {
               <div className="leading-tight">
                 <p className="text-sm font-bold">24시 AI 히트펌프 상담</p>
                 <p className="text-[11px] text-white/75">
-                  {SITE_CONFIG.company.name} 본사 공식 · {SITE_CONFIG.contact.phoneDisplay}
+                  {SITE_CONFIG.company.name} 공식전문점 · {SITE_CONFIG.contact.phoneDisplay}
                 </p>
               </div>
             </div>
@@ -166,7 +166,7 @@ export function AiHeatpumpChat() {
               onClick={handleJumpToForm}
               className="mt-1 flex w-full items-center justify-center gap-1 rounded-xl bg-accent/10 py-1.5 text-xs font-bold text-accent hover:bg-accent/15"
             >
-              <span>본사 무료 현장 실사 · 상담 접수하기</span>
+              <span>무료 현장 실사 · 상담 접수하기</span>
               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
@@ -201,7 +201,7 @@ export function AiHeatpumpChat() {
         <div className="flex flex-col items-end gap-2">
           <a
             href={SITE_CONFIG.contact.phoneHref}
-            aria-label={`${SITE_CONFIG.company.name} 본사 상담 전화 ${SITE_CONFIG.contact.phoneDisplay}`}
+            aria-label={`${SITE_CONFIG.company.name} 상담 전화 ${SITE_CONFIG.contact.phoneDisplay}`}
             className="btn-premium hidden w-[178px] items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-extrabold whitespace-nowrap text-white shadow-xl shadow-accent/30 hover:opacity-95 md:flex"
           >
             <PhoneCall className="h-4 w-4 shrink-0" aria-hidden="true" />

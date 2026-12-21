@@ -53,7 +53,7 @@ interface ConsultRow {
 const ASSIGNEE_OPTIONS = [
   "미배정",
   "변재원 대표",
-  "본사 상담팀",
+  "제주공조 상담팀",
   "현장 실사팀",
   "김철수(마케팅)",
 ];
@@ -196,7 +196,7 @@ export default function AdminPage() {
       const newLog: ConsultLogItem = {
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         created_at: new Date().toISOString(),
-        author: row.assigned_to || "본사 관리자",
+        author: row.assigned_to || "관리자",
         type: "system",
         content: `진행 상태 변경: ${prevLabel} → ${nextLabel}`,
       };
@@ -218,7 +218,7 @@ export default function AdminPage() {
     const newLog: ConsultLogItem = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       created_at: new Date().toISOString(),
-      author: row.assigned_to || "본사 관리자",
+      author: row.assigned_to || "관리자",
       type,
       content: trimmed,
     };
