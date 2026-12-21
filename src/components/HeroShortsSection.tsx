@@ -228,11 +228,11 @@ export function HeroShortsSection({
             </div>
 
             {/* Quick 4-Sector Selector Bar */}
-            <div className="border-t border-white/10 bg-[hsl(0,0%,12%)] p-3.5">
-              <p className="mb-2 text-[11px] font-bold text-white/70">
+            <div className="border-t border-white/10 bg-[hsl(0,0%,12%)] p-4 sm:p-5">
+              <p className="mb-3 text-xs font-bold tracking-tight text-white/85 sm:text-[13px]">
                 해당 분야를 선택하면 맞춤 지원금·절감액을 바로 확인합니다
               </p>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                 {QUICK_SECTORS.map((item) => {
                   const Icon = item.icon;
                   return (
@@ -240,14 +240,16 @@ export function HeroShortsSection({
                       key={item.key}
                       type="button"
                       onClick={() => onSelectSectorAndScroll(item.key)}
-                      className="flex items-center gap-2 rounded-xl border border-white/12 bg-white/8 px-3 py-2 text-left transition hover:border-amber-300/50 hover:bg-white/14"
+                      className="flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/8 px-3.5 py-2.5 text-left transition hover:border-amber-300/60 hover:bg-white/14 sm:gap-3 sm:px-4 sm:py-3"
                     >
-                      <Icon className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                      <Icon className="h-5 w-5 shrink-0 text-amber-300" aria-hidden="true" />
                       <div className="min-w-0">
-                        <p className="truncate text-xs font-extrabold text-white">
+                        <p className="truncate text-sm font-extrabold leading-tight text-white sm:text-[15px]">
                           {item.label}
                         </p>
-                        <p className="truncate text-[10px] text-white/70">{item.sub}</p>
+                        <p className="mt-0.5 truncate text-xs font-medium text-white/80 sm:text-[13px]">
+                          {item.sub}
+                        </p>
                       </div>
                     </button>
                   );
