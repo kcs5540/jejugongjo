@@ -4,19 +4,22 @@ import { useState } from "react";
 import {
   Award,
   ClipboardCheck,
+  Clock,
   ExternalLink,
   FileCheck2,
   MapPin,
+  ShieldCheck,
+  Users,
   Wind,
   Wrench,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/config/siteConfig";
 
 const TRUST_METRICS = [
-  { value: "3년", label: "시공 품질 무상보증", sub: "배관·축열조 하자 (협약의 3배)" },
-  { value: "4년", label: "핵심 부품 무상보증", sub: "압축기 등 (제품 전체 2년)" },
-  { value: "48시간", label: "이내 신속 조치 완료", sub: "24시간 접수 · 3년 평균 1.4일" },
-  { value: "65명", label: "제주 A/S 엔지니어", sub: "주요 부품 제주 센터 사전 보관" },
+  { icon: ShieldCheck, value: "3년", label: "시공 품질 무상보증", sub: "배관·축열조 하자 (협약의 3배)" },
+  { icon: Award, value: "4년", label: "핵심 부품 무상보증", sub: "압축기 등 (제품 전체 2년)" },
+  { icon: Clock, value: "48시간", label: "이내 신속 조치 완료", sub: "24시간 접수 · 3년 평균 1.4일" },
+  { icon: Users, value: "65명", label: "제주 A/S 엔지니어", sub: "주요 부품 제주 센터 사전 보관" },
 ];
 
 const PRINCIPLE_STEPS = [
@@ -109,20 +112,30 @@ export function WhyJejuGongjoSection() {
           </div>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {TRUST_METRICS.map((m) => (
-              <article
-                key={m.label}
-                className="rounded-2xl border border-white/12 bg-white/8 p-6 backdrop-blur-sm"
-              >
-                <p className="text-4xl font-extrabold tracking-tight text-amber-300 sm:text-5xl">
-                  {m.value}
-                </p>
-                <h3 className="mt-3 text-sm font-extrabold text-white sm:text-base">
-                  {m.label}
-                </h3>
-                <p className="mt-1 text-xs text-white/75">{m.sub}</p>
-              </article>
-            ))}
+            {TRUST_METRICS.map((m) => {
+              const Icon = m.icon;
+              return (
+                <article
+                  key={m.label}
+                  className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#135243] text-[#ffd166]">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <span className="text-2xl font-black tracking-tight text-[#ffd166]">
+                      {m.value}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 text-base font-extrabold text-white">
+                    {m.label}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-white/75">
+                    {m.sub}
+                  </p>
+                </article>
+              );
+            })}
           </div>
 
           {/* Crisp Before/After Cost Comparison Cards */}
