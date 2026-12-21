@@ -53,9 +53,9 @@ export const SITE_CONFIG = {
     maxWaterTemp: "65℃",
     productSpec: "LG 일체형 시스템보일러 (12·14·16kW) + 축열조(300~500L)",
     warrantyInstall: "LG전자 공식시스템전문점 책임 시공 및 사후관리",
-    warrantyParts: "제주 상주 엔지니어 65명 · 48시간 내 신속 조치",
-    asResponse: "48시간 내 조치 완료 (3년 평균 1.4일)",
-    jejuEngineers: "제주 A/S 엔지니어 65명 · 설치 전문인력 300명+",
+    warrantyParts: "제주 현지 전문 시공팀 · 신속한 사후관리",
+    asResponse: "제주 현지 전담팀 신속 A/S 대응",
+    jejuEngineers: "건설업 등록 전문시공기업 · 제주 전담팀 상주",
   },
   // 11_제안서_우리하우스_가온지원.pdf 기준 (2026.03.24 한국에너지공단 공고 기준)
   greenhouse2027: {

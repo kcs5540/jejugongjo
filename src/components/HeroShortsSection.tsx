@@ -20,7 +20,7 @@ const HERO_METRICS = [
   { value: "최대 70%", label: "주택 980만 · 하우스 1.5억 한도" },
   { value: "월 35만 원", label: "주택 자부담 420만 12개월 무이자" },
   { value: "약 70% ↓", label: "등유 대비 난방·가온비 절감" },
-  { value: "65명 상주", label: "제주 A/S · 48시간 내 조치" },
+  { value: "책임 시공", label: "제주 전담팀 · 신속 A/S" },
 ];
 
 const QUICK_SECTORS: {
