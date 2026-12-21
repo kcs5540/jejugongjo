@@ -105,7 +105,7 @@ export function HeroShortsSection({
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 md:grid-cols-12 md:gap-12 md:py-20">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-2.5 py-12 sm:px-6 md:grid-cols-12 md:gap-12 md:py-20">
         {/* Left: LG 2027 Official Proposal Headline & Trust Metrics */}
         <div className="md:col-span-7">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-amber-200 backdrop-blur-sm">
@@ -228,11 +228,11 @@ export function HeroShortsSection({
             </div>
 
             {/* Quick 4-Sector Selector Bar */}
-            <div className="border-t border-white/10 bg-[hsl(0,0%,12%)] p-4 sm:p-5">
-              <p className="mb-3 text-xs font-bold tracking-tight text-white/85 sm:text-[13px]">
+            <div className="border-t border-white/10 bg-[hsl(0,0%,12%)] px-2.5 py-4 sm:p-5">
+              <p className="mb-3 px-0.5 text-xs font-bold tracking-tight text-white/85 sm:px-0 sm:text-[13px]">
                 해당 분야를 선택하면 맞춤 지원금·절감액을 바로 확인합니다
               </p>
-              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+              <div className="grid grid-cols-2 gap-2 sm:gap-3">
                 {QUICK_SECTORS.map((item) => {
                   const Icon = item.icon;
                   return (
@@ -240,14 +240,14 @@ export function HeroShortsSection({
                       key={item.key}
                       type="button"
                       onClick={() => onSelectSectorAndScroll(item.key)}
-                      className="flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/8 px-3.5 py-2.5 text-left transition hover:border-amber-300/60 hover:bg-white/14 sm:gap-3 sm:px-4 sm:py-3"
+                      className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/8 px-2.5 py-2.5 text-left transition hover:border-amber-300/60 hover:bg-white/14 sm:gap-3 sm:px-4 sm:py-3"
                     >
-                      <Icon className="h-5 w-5 shrink-0 text-amber-300" aria-hidden="true" />
+                      <Icon className="h-4 w-4 shrink-0 text-amber-300 sm:h-5 sm:w-5" aria-hidden="true" />
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-extrabold leading-tight text-white sm:text-[15px]">
+                        <p className="whitespace-nowrap text-[13.5px] font-extrabold leading-tight tracking-tight text-white sm:text-[15px]">
                           {item.label}
                         </p>
-                        <p className="mt-0.5 truncate text-xs font-medium text-white/80 sm:text-[13px]">
+                        <p className="mt-0.5 whitespace-nowrap text-xs font-medium tracking-tight text-white/80 sm:text-[13px]">
                           {item.sub}
                         </p>
                       </div>
