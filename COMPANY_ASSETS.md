@@ -76,6 +76,7 @@
     2. 변 대표님 측에서 **① Claude 아티팩트 소스 코드, ② 기존 데이터 백업(`data.json` / 엑셀), ③ `신청접수_누적.xlsx` 샘플**을 수령해 그대로 이관·재활용.
     3. **Supabase Auth(직원/시공업체/전기업체 권한 분리) + Supabase Storage(사진·서류 파일 서버 저장)** 적용.
     4. 홍보 홈페이지 `/consult` 신규 상담 DB만 사내 ERP의 `[사전답사 접수]` 대기열로 자동 연동해 마케팅→시공→정산 원스톱 연결.
+    5. **상세 분석 및 화면 14장 보관(로컬 전용)**: `common-docs/ERP_MIGRATION_ANALYSIS_20261221.md`, `common-docs/client_erp_reference_20261221/` (Supabase 제주공조 별도 조직 생성 + 김철수 대표님 관리자 초대 방식 포함).
 
 ---
 
