@@ -17,7 +17,7 @@ import { SITE_CONFIG } from "@/config/siteConfig";
 
 const TRUST_METRICS = [
   { icon: ShieldCheck, value: "32년차", label: "LG전자 공식전문점", sub: "1995년 설립 · 건설업 등록 기업" },
-  { icon: Award, value: "종합 1위", label: "2026 제주 난방전기화", sub: "사전 답사부터 서류·사후관리까지" },
+  { icon: Award, value: "LG전자 1위", label: "난방전기화 종합평가 1위", sub: "LG전자 공식전문점 (주)제주공조" },
   { icon: Clock, value: "신속 대응", label: "제주 현지 전담 A/S", sub: "설치부터 사후관리까지 직접 책임" },
   { icon: Users, value: "전담 시공", label: "건설업 등록 전문기업", sub: "사전 답사부터 서류 대행까지 원스톱" },
 ];

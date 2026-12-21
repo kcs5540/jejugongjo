@@ -49,7 +49,7 @@ export function Header() {
                 {SITE_CONFIG.company.name}
               </span>
               <span className="hidden whitespace-nowrap rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary sm:inline-block sm:text-[11px]">
-                {SITE_CONFIG.company.yearsInBusiness}년차 종합 1위
+                LG전자 공식전문점
               </span>
             </div>
             <p className="truncate text-[11px] font-bold text-[#A50034] sm:text-xs">
