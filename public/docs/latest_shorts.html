@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>(주)제주공조 모바일 쇼츠 발행기 — STEP 4</title>
+  <title>(주)제주공조 쇼츠 마스터 복사기 — LG전자 32년차 공식시스템전문점</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -32,21 +31,21 @@
       background: rgba(15, 23, 42, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
+      padding: 14px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .brand { font-size: 1.05rem; font-weight: 800; color: var(--gold-soft); }
-    .sub { font-size: 0.8rem; color: var(--muted); }
-    .container { max-width: 960px; margin: 18px auto; padding: 0 14px; }
+    .brand { font-size: 1.15rem; font-weight: 800; color: var(--gold-soft); }
+    .sub { font-size: 0.85rem; color: var(--muted); }
+    .container { max-width: 1080px; margin: 22px auto; padding: 0 16px; display: grid; gap: 20px; }
     .section {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
+      padding: 20px;
     }
     .sec-head {
       display: flex;
@@ -58,17 +57,30 @@
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
-    .sec-title { font-size: 1.05rem; font-weight: 800; color: var(--gold-soft); margin: 0; }
+    .sec-title { font-size: 1.1rem; font-weight: 800; color: var(--gold-soft); margin: 0; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
     .btn {
       border: none;
       border-radius: 10px;
       padding: 9px 14px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       background: var(--gold);
       color: #0f172a;
+      transition: transform 0.12s, opacity 0.12s;
     }
+    .btn:hover { opacity: 0.92; }
+    .btn:active { transform: scale(0.97); }
     .btn-ghost { background: #334155; color: var(--text); }
     .btn-emerald { background: var(--emerald); color: #052e16; }
     pre {
@@ -78,12 +90,15 @@
       background: #0b1220;
       border: 1px solid #263248;
       border-radius: 12px;
-      padding: 12px;
+      padding: 14px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       color: #e2e8f0;
     }
-    .grid-2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { border: 1px solid var(--border); padding: 10px; text-align: left; vertical-align: top; }
+    th { background: #0f172a; color: var(--gold-soft); }
+    .grid-2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
     .card-mini {
       background: #0f172a;
       border: 1px solid var(--border);
@@ -92,17 +107,26 @@
       display: grid;
       gap: 10px;
     }
-    .card-mini h4 { margin: 0; font-size: 0.96rem; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+    .card-mini h4 { margin: 0; font-size: 0.98rem; color: #fff; display: flex; justify-content: space-between; align-items: center; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 0;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 24px;
+      right: 24px;
       background: var(--emerald);
       color: #052e16;
       font-weight: 800;
-      padding: 10px 16px;
+      padding: 12px 18px;
       border-radius: 12px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.4);
       opacity: 0;
       transform: translateY(12px);
       transition: all 0.2s ease;
@@ -115,22 +139,139 @@
 <body>
   <header>
     <div>
-      <div class="brand">📱 (주)제주공조 모바일 쇼츠 발행기</div>
-      <div class="sub">1주차 브랜드 신뢰 쇼츠 · STEP 4 원클릭 발행 전용</div>
+      <div class="brand">🔥 (주)제주공조 1주차 브랜드 쇼츠 마스터 대시보드</div>
+      <div class="sub">LG전자 32년차 공식시스템전문점 · 6씬(약 38초) + 공식엔딩(4초) · 대표전화 064-745-9977</div>
     </div>
-    <button class="btn btn-emerald" onclick="copyText('https://jejugongjo.vercel.app/docs/latest_shorts.html', '모바일 발행 링크')">📱 링크 복사</button>
+    <button class="btn btn-emerald" onclick="copyText('https://jejugongjo.vercel.app/docs/latest_shorts.html', '모바일 발행 링크')">📱 모바일 발행 링크 복사</button>
   </header>
 
   <main class="container">
+    <!-- STEP 1 -->
+    <section class="section">
+      <div class="sec-head">
+        <h2 class="sec-title">STEP 1. 브루(Vrew) 원스톱 나레이션 대본 (6씬 · 약 38초)</h2>
+        <button class="btn" onclick="copyById('vrew-script', '브루 대본')">📋 브루 대본 원클릭 복사</button>
+      </div>
+      <pre id="vrew-script">제주에서 난방비 최대 70% 줄이려면, 시공업체부터 확인하셔야 합니다.
+
+지원금만 보고 아무 데나 맡겼다가, 한겨울 고장 나도 A/S가 안 와서 고생하는 집 많습니다.
+
+1995년 설립, LG전자 32년차 공식시스템전문점 주식회사 제주공조는 다릅니다.
+
+제주 전문팀이, 설치부터 신속한 A/S 조치까지 (주)제주공조가 직접 책임집니다.
+
+주택 최대 980만 원, 감귤 가온하우스와 숙박업소 최대 1.5억 원까지, 종합평가 1위 LG전자, 공식인증점 제주공조입니다.
+
+사전 답사부터 서류 대행까지 원스톱 지원! 지금 바로 무료 현장 실사, 상담 접수하세요.</pre>
+    </section>
+
+    <!-- STEP 2 & 2.5 -->
+    <section class="section">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">STEP 2 &amp; 2.5. 구글 플로우 6초 모션 + 브루 자막 1:1 매칭표</h2>
+          <span class="badge">🖼️ ref_photos에 9:16 이미지 6장 + 썸네일 2종 + 공식엔딩_4초.mp4 완비!</span>
+        </div>
+        <button class="btn" onclick="copyById('vrew-agent-prompt', '브루 AI 일괄 지시문')">🤖 브루 AI 일괄 지시문 복사</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>씬</th>
+            <th>ref_photos 이미지 → 플로우 파일명</th>
+            <th>대사 (브루 위치) &amp; 황금 요약 (10자 이내)</th>
+            <th>구글 플로우 [2단계 6초 모션]</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><code>01_scene01_jeju_wind_home.jpg</code><br/>→ <code>scene01_wind_home.mp4</code></td>
+            <td>제주에서 난방비 최대 70% 줄이려면...<br/><b>황금자막: 난방비 70%↓ 비결</b></td>
+            <td><button class="btn btn-ghost" onclick="copyById('flow-1', 'Scene 1 모션')">📋 모션 복사</button><pre id="flow-1" style="display:none">Slow cinematic push-in toward the modern Jeju basalt stone house, coastal wind gently swaying the silvergrass and palm fronds in crisp morning sunlight, warm golden indoor light glowing steadily, realistic architectural cinematography, natural coastal breeze sound, strictly no dialogue.</pre></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><code>02_scene02_korean_homeowner_bill.jpg</code><br/>→ <code>scene02_homeowner_bill.mp4</code></td>
+            <td>지원금만 보고 아무 데나 맡겼다가...<br/><b>황금자막: 한겨울 A/S 먹통 주의</b></td>
+            <td><button class="btn btn-ghost" onclick="copyById('flow-2', 'Scene 2 모션')">📋 모션 복사</button><pre id="flow-2" style="display:none">Subtle slow camera dolly-in on the Korean homeowner holding the paper utility bill, gentle natural blink and slight thoughtful nod while looking down at the bill, soft winter daylight through curtains, realistic room tone, strictly no speech or dialogue.</pre></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><code>03_scene03_jejugongjo_hq_real.jpg</code><br/>→ <code>scene03_hq_real.mp4</code></td>
+            <td>1995년 설립, LG전자 32년차...<br/><b>황금자막: LG 32년차 (주)제주공조</b></td>
+            <td><button class="btn btn-ghost" onclick="copyById('flow-3', 'Scene 3 모션')">📋 모션 복사</button><pre id="flow-3" style="display:none">Smooth slow push-in toward the real 3-story LG WHISEN JejuGongjo headquarters building, subtle daylight sky movement and calm urban street ambience, keeping the building signage crisp and steady, strictly no dialogue.</pre></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><code>04_scene04_jeju_engineer_multiv.jpg</code><br/>→ <code>scene04_engineer.mp4</code></td>
+            <td>제주 전문팀이, 설치부터 신속한 A/S...<br/><b>황금자막: 제주 전담팀 직접 A/S</b></td>
+            <td><button class="btn btn-ghost" onclick="copyById('flow-4', 'Scene 4 모션')">📋 모션 복사</button><pre id="flow-4" style="display:none">Gentle medium-shot push-in on the smiling Korean HVAC specialist holding a digital tablet beside the white dual-fan commercial heat pump unit, subtle natural breathing and confident nod, fan blades spinning smoothly behind grille, realistic outdoor sound, strictly no dialogue.</pre></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><code>05_scene05_jeju_greenhouse_house.jpg</code><br/>→ <code>scene05_greenhouse.mp4</code></td>
+            <td>주택 최대 980만, 하우스·숙박 1.5억...<br/><b>황금자막: 주택 980만 · 하우스 1.5억</b></td>
+            <td><button class="btn btn-ghost" onclick="copyById('flow-5', 'Scene 5 모션')">📋 모션 복사</button><pre id="flow-5" style="display:none">Smooth slow lateral pan across the sunny Jeju tangerine greenhouse, basalt stone wall, and dual white commercial heat pump units with Hallasan mountain in the background, gentle breeze rustling citrus leaves, bright daylight, subtle nature ambience, strictly no dialogue.</pre></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td><code>06_scene06_jeju_family_warmth.jpg</code><br/>→ <code>scene06_family.mp4</code></td>
+            <td>사전 답사부터 서류 대행까지...<br/><b>황금자막: 사전답사~서류 원스톱</b></td>
+            <td><button class="btn btn-ghost" onclick="copyById('flow-6', 'Scene 6 모션')">📋 모션 복사</button><pre id="flow-6" style="display:none">Warm slow push-in on the happy Korean family laughing gently together on the sunlit heated wooden floor overlooking the emerald Jeju ocean, natural warm smiles and subtle movement, peaceful indoor room tone, strictly no dialogue.</pre></td>
+          </tr>
+          <tr>
+            <td>7 (엔딩)</td>
+            <td><code>07_제주공조_공식엔딩_4초.mp4</code></td>
+            <td>(대사 없이 맨 뒤에 4초 엔딩 클립만 추가!)</td>
+            <td><span class="badge">✅ 제작 완료 탑재됨</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px;">
+        <pre id="vrew-agent-prompt">아래 순서대로 타임라인을 정리해 줘. (앞뒤 빈 클립과 기존 자막 폰트·크기·위치 스타일은 절대 바꾸지 말고 그대로 유지할 것)
+
+1. 전체 자막을 합친 뒤 한 줄 12자 이내로, 자연스러운 문장·어절 단위에서 끊어서 다시 나눠줘.
+2. 문장 사이의 불필요한 긴 무음만 0.2초 내외로 짧게 다듬고, 앞뒤 빈 클립은 그대로 유지해줘.
+3. 각 클립의 이미지·영상은 다음 이미지·영상 전까지 표시 범위를 확대 적용하고, 반복 없이 1회만 재생해줘.
+4. 전체 자막에 '다가오기' 효과를 등장 시 0.4초, 지연 0초로 적용해줘.
+5. 자막 핵심 키워드에는 #fcc800 포인트 컬러를 적용해줘.
+6. 강조 지점에 딩동 효과음을 넣어줘.
+7. 배경음악은 분위기에 맞는 추천곡으로 교체해 영상 전체 구간 빈틈없이 깔아주되, 배경음악 볼륨은 50% 수준으로 맞춰줘.</pre>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="section">
+      <div class="sec-head">
+        <h2 class="sec-title">STEP 3. 브루 · 캡컷 마감 체크리스트</h2>
+        <span class="badge">✅ 체크된 항목은 [브루 AI 일괄 지시문]으로 자동 처리 · 미체크 항목만 수동 진행</span>
+      </div>
+      <label class="check-item"><input type="checkbox" checked /> [브루 AI 일괄] 전체 자막 합치기 → 한 줄 <b>12자 이내</b> 문장 단위 분할 (앞뒤 빈 클립·스타일 유지)</label>
+      <label class="check-item"><input type="checkbox" checked /> [브루 AI 일괄] 문장 사이 긴 무음 <b>0.2초</b> 내외 다듬기 (앞뒤 빈 클립 유지)</label>
+      <label class="check-item"><input type="checkbox" checked /> [브루 AI 일괄] 각 클립 이미지·영상 <b>다음 영상 전까지 범위 확대</b> &amp; 반복 없이 1회 재생</label>
+      <label class="check-item"><input type="checkbox" checked /> [브루 AI 일괄] 전체 자막 <b>'다가오기'</b> 효과 (등장 0.4초 · 지연 0초)</label>
+      <label class="check-item"><input type="checkbox" checked /> [브루 AI 일괄] 자막 핵심 키워드 <b>#fcc800</b> 포인트 컬러 적용</label>
+      <label class="check-item"><input type="checkbox" checked /> [브루 AI 일괄] 강조 지점 <b>딩동</b> 효과음 삽입</label>
+      <label class="check-item"><input type="checkbox" checked /> [브루 AI 일괄] 배경음악 추천곡 교체 · 전체 구간 빈틈없이 배치 · 볼륨 <b>50%</b></label>
+      <label class="check-item"><input type="checkbox" /> [브루 수동 필수] 상단 [화면 전환] → <b>디졸브 0.3초</b> → [모든 장면에 적용] (에이전트 자동 불가)</label>
+      <label class="check-item"><input type="checkbox" /> [브루 수동] 0초 시작 자막에 <b>Whoosh</b> SFX 확인 및 1080p 내보내기</label>
+      <label class="check-item"><input type="checkbox" /> [캡컷 마감] 맨 뒤에 <code>07_제주공조_공식엔딩_4초.mp4</code> 연결 (코트라 볼드체 + 아웃트로 <b>축소 2</b>)</label>
+      <label class="check-item"><input type="checkbox" /> [캡컷 마감] 썸네일 <code>00_유튜브쇼츠_대표썸네일.jpg</code> 세팅 후 최종 1080p 내보내기</label>
+    </section>
+
+    <!-- STEP 4 -->
     <section class="section">
       <div class="sec-head">
         <div>
           <h2 class="sec-title">STEP 4. 6대 채널 원클릭 발행</h2>
-          <div class="sub">본사 대표전화: <b>064-745-9977</b> · 홈페이지: <b>jejugongjo.vercel.app</b></div>
+          <div class="sub">모바일 전용 페이지: <b>https://jejugongjo.vercel.app/docs/latest_shorts.html</b></div>
         </div>
+        <button class="btn btn-emerald" onclick="copyText('https://jejugongjo.vercel.app/docs/latest_shorts.html', '모바일 링크')">📱 링크 복사</button>
       </div>
 
       <div class="grid-2">
+        <!-- YouTube Shorts -->
         <div class="card-mini">
           <h4>🎬 유튜브 쇼츠 <label><input type="checkbox" /> 완료</label></h4>
           <div class="btn-row">
@@ -141,13 +282,13 @@
           </div>
           <pre id="yt-title">제주 난방비 최대 70% 줄이려면 '이 회사'부터 확인하세요 | (주)제주공조 #shorts</pre>
           <pre id="yt-desc" style="display:none">1995년 설립, LG전자 32년차 공식시스템전문점 (주)제주공조입니다.
-2026 제주 난방전기화사업 종합 1위 본사가 서류부터 시공, 사후관리까지 직접 책임집니다!
+종합평가 1위 LG전자 공식인증점으로, 서류 안내부터 직접 시공, 사후관리까지 (주)제주공조가 끝까지 책임집니다!
 
 ✅ 주택용 난방전기화: 1대당 최대 980만 원(70%) 지원 · 자부담 월 35만 원(12개월 무이자)
 ✅ 감귤 가온하우스·소상공인 숙박업소: 최대 70%(공기열 포함 시 1.5억 한도)
-✅ 제주 상주 엔지니어 65명 · 48시간 내 신속 A/S · 시공 3년·부품 4년 무상보증
+✅ 제주 현지 전담팀 직접 시공·신속 A/S · 사전 답사부터 서류 대행까지 원스톱 지원
 
-📞 본사 무료 현장 실사 · 상담 접수: 064-745-9977 / 010-9040-3493
+📞 무료 현장 실사 · 상담 접수: 064-745-9977 / 010-9040-3493
 🌐 공식 홈페이지 · 30초 절감 계산기: https://jejugongjo.vercel.app
 💬 카카오톡 상담: https://pf.kakao.com/_YRipj/chat
 
@@ -155,9 +296,10 @@
           <pre id="yt-tags" style="display:none">제주공조, 제주히트펌프, LG시스템보일러, LG멀티V, 난방전기화, 가온하우스, 제주감귤하우스난방, 제주단독주택난방, 등유보일러교체, 제주냉난방기, LG전자공식전문점, 제주난방비지원금</pre>
           <pre id="yt-pin" style="display:none">📌 우리 집·하우스 지원금과 예상 절감액, 30초 만에 계산해 보세요!
 👉 https://jejugongjo.vercel.app
-📞 본사 무료 상담 접수: 064-745-9977 (제주시 연삼로 92)</pre>
+📞 무료 상담 접수: 064-745-9977 (제주시 연삼로 92)</pre>
         </div>
 
+        <!-- Naver Clip -->
         <div class="card-mini">
           <h4>🟢 네이버 클립 (태그 5개 제한) <label><input type="checkbox" /> 완료</label></h4>
           <div class="btn-row">
@@ -165,13 +307,14 @@
             <button class="btn btn-ghost" onclick="copyById('clip-tags', '네이버 클립 5태그')">5대 태그만 복사</button>
           </div>
           <pre id="clip-body">제주 난방비 최대 70% 줄이려면, 시공업체부터 확인하세요!
-1995년 설립 LG전자 32년차 공식시스템전문점 (주)제주공조가 주택(최대 980만)·가온하우스·숙박업소(최대 1.5억)까지 본사 직영으로 책임집니다.
+1995년 설립 LG전자 32년차 공식시스템전문점 (주)제주공조가 주택(최대 980만)·가온하우스·숙박업소(최대 1.5억)까지 직접 시공·사후관리로 책임집니다.
 📞 무료 상담 접수: 064-745-9977
 
 #제주공조 #제주히트펌프 #난방전기화 #가온하우스 #LG시스템보일러</pre>
           <pre id="clip-tags" style="display:none">#제주공조 #제주히트펌프 #난방전기화 #가온하우스 #LG시스템보일러</pre>
         </div>
 
+        <!-- Instagram Reels -->
         <div class="card-mini">
           <h4>📸 인스타그램 릴스 <label><input type="checkbox" /> 완료</label></h4>
           <div class="btn-row">
@@ -183,17 +326,18 @@
 보조금만 보고 아무 데나 맡겼다가 한겨울 A/S가 안 와서 고생하는 곳 많죠?
 1995년 설립 · LG전자 32년차 공식시스템전문점 (주)제주공조는 다릅니다.
 
-✔ 제주 상주 엔지니어 65명 · 48시간 내 조치
-✔ 시공 품질 3년 · 핵심 부품 4년 무상보증
+✔ 제주 현지 전담팀 직접 시공 · 신속 A/S
+✔ 사전 답사부터 서류 대행까지 원스톱 지원
 ✔ 주택 최대 980만 원 · 하우스/숙박 최대 1.5억 원 지원 상담
 
 프로필 링크에서 우리 집·하우스 절감액을 30초 만에 계산해 보세요!
-📞 본사 상담 접수: 064-745-9977
+📞 무료 상담 접수: 064-745-9977
 
 #제주공조 #제주히트펌프 #제주난방전기화 #가온하우스 #감귤하우스 #제주단독주택 #LG히트펌프 #제주보일러교체</pre>
-          <pre id="ig-pin" style="display:none">💬 30초 절감 계산기 & 무료 현장 실사 상담 접수 👉 https://jejugongjo.vercel.app</pre>
+          <pre id="ig-pin" style="display:none">💬 30초 절감 계산기 & 무료 현장 실사 상담 접수 👉 https://jejugongjo.vercel.app (프로필 링크에서도 바로 접속됩니다!)</pre>
         </div>
 
+        <!-- Danggeun -->
         <div class="card-mini">
           <h4>🥕 당근 비즈프로필/소식 <label><input type="checkbox" /> 완료</label></h4>
           <div class="btn-row">
@@ -201,36 +345,38 @@
             <button class="btn btn-ghost" onclick="copyById('dg-body', '당근 본문')">본문 복사</button>
           </div>
           <pre id="dg-title">[LG전자 32년차 (주)제주공조] 2027 난방비 최대 70% 지원 무료 상담 접수</pre>
-          <pre id="dg-body" style="display:none">안녕하세요! 제주시 연삼로 92에 위치한 LG전자 32년차 공식시스템전문점 (주)제주공조 본사입니다.
+          <pre id="dg-body" style="display:none">안녕하세요! 제주시 연삼로 92에 위치한 LG전자 32년차 공식시스템전문점 (주)제주공조입니다.
 
 등유·LPG·심야전기 난방비 부담을 줄여드리는 2027 정부지원사업 사전 상담을 진행하고 있습니다.
 
 • 주택용 난방전기화: 최대 980만 원(70%) 지원 · 자부담 월 35만 원(12개월 무이자)
 • 가온하우스·소상공인 숙박업소: 최대 70%(공기열 포함 시 1.5억 한도)
-• 제주 상주 엔지니어 65명 · 48시간 내 A/S · 시공 3년/부품 4년 보증
+• 제주 현지 전담팀 직접 시공 · 신속 A/S · 서류 대행 원스톱 지원
 
 👉 우리 집·하우스 절감액 계산 및 상담 접수: https://jejugongjo.vercel.app
-📞 본사 직통: 064-745-9977</pre>
+📞 대표 상담: 064-745-9977</pre>
         </div>
 
+        <!-- KakaoTalk Biz Channel -->
         <div class="card-mini">
           <h4>💬 카카오톡 비즈채널 소식 <label><input type="checkbox" /> 완료</label></h4>
           <div class="btn-row">
             <button class="btn" onclick="copyById('kk-title', '카톡 소식 제목')">제목 복사</button>
             <button class="btn btn-ghost" onclick="copyById('kk-body', '카톡 소식 본문')">본문 복사</button>
           </div>
-          <pre id="kk-title">[2026 제주 1위] LG전자 32년차 (주)제주공조 히트펌프·가온하우스 상담 안내</pre>
-          <pre id="kk-body" style="display:none">1995년 설립, LG전자 32년차 공식시스템전문점 (주)제주공조 본사입니다.
+          <pre id="kk-title">[종합평가 1위 LG전자 공식인증점] (주)제주공조 히트펌프·가온하우스 상담 안내</pre>
+          <pre id="kk-body" style="display:none">1995년 설립, LG전자 32년차 공식시스템전문점 (주)제주공조입니다.
 2027 정부지원사업(주택 최대 980만 원 / 감귤 가온하우스·숙박업소 최대 1.5억 원) 대비 무료 현장 실사 및 사전 상담 접수를 시작했습니다!
 
-• 제주 상주 엔지니어 65명 · 48시간 내 신속 A/S
-• 시공 품질 3년 · 핵심 부품 4년 무상보증
+• 제주 현지 전담팀 직접 시공 · 신속 A/S
+• 사전 답사부터 서류 대행까지 원스톱 지원
 
 ▼ 우리 집·하우스 예상 절감액 확인 & 무료 상담 접수 ▼
 https://jejugongjo.vercel.app
-📞 본사 직통: 064-745-9977</pre>
+📞 대표 상담: 064-745-9977</pre>
         </div>
 
+        <!-- Threads -->
         <div class="card-mini">
           <h4>🧵 스레드(Threads) 요약 <label><input type="checkbox" /> 완료</label></h4>
           <div class="btn-row">
@@ -241,9 +387,9 @@ https://jejugongjo.vercel.app
 보조금 70% 받아도 한겨울 고장 났을 때 A/S가 안 오면 진짜 난감합니다.
 
 그래서 제주에서 시공업체 고를 때는 딱 2가지만 보시면 됩니다.
-① 제주 상주 A/S 엔지니어가 몇 명인지
-② 몇 년차 본사가 직접 책임지는지 (1/2)</pre>
-          <pre id="th-reply" style="display:none">1995년 설립 LG전자 32년차 (주)제주공조 본사 기준(주택 최대 980만·하우스 최대 1.5억), 우리 집·하우스 예상 절감액 계산기는 아래에 두었습니다 👇
+① 제주 현지에 전담 A/S 팀이 상주하는지
+② 몇 년차 공식인증점이 직접 시공·사후관리까지 책임지는지 (1/2)</pre>
+          <pre id="th-reply" style="display:none">1995년 설립 LG전자 32년차 (주)제주공조 기준(주택 최대 980만·하우스 최대 1.5억), 우리 집·하우스 예상 절감액 계산기는 아래에 두었습니다 👇
 👉 https://jejugongjo.vercel.app (2/2)</pre>
         </div>
       </div>
