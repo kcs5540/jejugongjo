@@ -40,8 +40,8 @@
 
 *(코드 내 기준 설정 파일: `src/config/siteConfig.ts`)*
 *(실사 자산 보관소: `common_assets/hq_photos/` — 본사 사옥 로드뷰 실사 2종, `public/images/jejugongjo_hq_real.jpg`)*
-*(LG 정품 제품 컷: `common_assets/lg_products/` — `lg_multi_v_i.jpg`, `lg_multi_v_s.jpg`, `lg_multi_v_geo.jpg`)*
-*(공용 재활용 클립 5종: `common_assets/reusable_clips/` + 바탕화면 `[AI작업실]\제주공조\[공용_재활용_클립_보관함]`)*
+*(LG 정품 제품 컷: `common_assets/lg_products/` — `lg_multi_v_i.jpg`, `lg_multi_v_s.jpg`, `lg_multi_v_geo.jpg`, `lg_heatpump_dual_white.jpg`, `lg_heatpump_mono_black.jpg`)*
+*(공용 재활용 클립 7종: `common_assets/reusable_clips/` + 바탕화면 `[AI작업실]\제주공조\[공용_재활용_클립_보관함]`)*
 
 ---
 
@@ -89,8 +89,9 @@
 - [ ] 상담 접수 **이메일 실시간 알림** 연동 (발송용 SMTP 연결 → `jj1995@hanmail.net` 등 수신)
 - [ ] 정식 오픈 시 `[테스트]` 10건 삭제 및 `/admin` 비밀번호 잠금(`REQUIRE_ADMIN_AUTH = true`) 복구
 - [ ] 제주공조 카카오 채널 관리자 초대 수락 후 챗봇 메뉴(`주택히트펌프 상담접수` 등) → `jejugongjo.vercel.app` 연결
-- [ ] 1주차 쇼츠/릴스 1편 + 네이버 블로그 1편 제작 및 발행
-  - `2026-12-18`: 1주차 브랜드 신뢰 쇼츠 패키지 제작 완료 (`shorts/shorts_20261218_jejugongjo_brand/`, 모바일 발행기 `https://jejugongjo.vercel.app/docs/latest_shorts.html`)
+- [x] 1주차 쇼츠/릴스 1편 + 네이버 블로그 1편 제작 및 발행 (`2026-12-23` 유튜브·클립·블로그·스마트플레이스·카카오 발행 완료)
+  - `2026-12-18`: 1주차 브랜드 신뢰 쇼츠 (`shorts/shorts_20261218_jejugongjo_brand/`, 유튜브 `youtube.com/shorts/gnVfrPGy3vk`, 클립 `naver.me/IIDX2rGs`, 블로그 `blog.naver.com/benji9999/224526586496`)
+- [ ] 2주차 쇼츠/릴스 1편 제작 및 발행 (`2026-12-30` 선착순/사전답사 편 소스·복사기 `shorts/shorts_20261230_jejugongjo_firstcome/` 완비, 모던 전원주택 + LG 정품 블랙 히트펌프 비주얼 기준 적용)
 ---
 
 ## 📌 주간 업무 보고 공식 제목 규격
