@@ -104,7 +104,7 @@ function getLocalFallbackReply(message: string): string {
   if (q.includes("서류") || q.includes("절차") || q.includes("방법") || q.includes("언제") || q.includes("일정") || q.includes("선착순") || q.includes("점수")) {
     return (
       "**진행 절차 및 일정 안내**:\n\n" +
-      "1. **주택용 (선착순)**: 사전 상담 및 서류 준비 → 지자체 방문 접수(주민) → 선정 후 90일 이내 설치 → 보조금 정산(위임장 작성 시 대행 가능)\n" +
+      "1. **주택용 (선착순)**: 사전 상담 및 서류 준비 → (주)제주공조로 서류 제출(접수) → 선정 후 90일 이내 설치 → 보조금 정산\n" +
       "2. **가온하우스 (점수순)**: 접수 기간이 **단 2주**이므로 늦어도 **2월 초까지** 견적 의뢰 + 사업자등록·소상공인확인서(☏1357) 준비 필수\n" +
       `• 무료 상담 접수: ${SITE_CONFIG.contact.phoneDisplay}`
     );
