@@ -255,6 +255,18 @@ export function HeroShortsSection({
                   );
                 })}
               </div>
+
+              <a
+                href="https://youtube.com/shorts/YR77iUcJ7No"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-amber-300/30 bg-amber-400/10 px-3.5 py-2.5 text-xs font-bold text-amber-200 transition hover:bg-amber-400/20"
+              >
+                <span className="truncate">
+                  🎬 [신규 쇼츠] 2027 선착순 980만 원 · 사전답사 2가지 핵심 보기
+                </span>
+                <ChevronRight className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>
