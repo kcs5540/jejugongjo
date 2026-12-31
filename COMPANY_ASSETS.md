@@ -91,7 +91,7 @@
 - [ ] 제주공조 카카오 채널 관리자 초대 수락 후 챗봇 메뉴(`주택히트펌프 상담접수` 등) → `jejugongjo.vercel.app` 연결
 - [x] 1주차 쇼츠/릴스 1편 + 네이버 블로그 1편 제작 및 발행 (`2026-12-23` 유튜브·클립·블로그·스마트플레이스·카카오 발행 완료)
   - `2026-12-18`: 1주차 브랜드 신뢰 쇼츠 (`shorts/shorts_20261218_jejugongjo_brand/`, 유튜브 `youtube.com/shorts/gnVfrPGy3vk`, 클립 `naver.me/IIDX2rGs`, 블로그 `blog.naver.com/benji9999/224526586496`)
-- [ ] 2주차 쇼츠/릴스 1편 제작 및 발행 (`2026-12-30` 선착순/사전답사 편 소스·복사기 `shorts/shorts_20261230_jejugongjo_firstcome/` 완비, 모던 전원주택 + LG 정품 블랙 히트펌프 비주얼 기준 적용)
+- [x] 2주차 쇼츠/릴스 1편 + 네이버 블로그 1편 제작 및 발행 (`2026-12-31` 선착순/사전답사 편 `shorts/shorts_20261230_jejugongjo_firstcome/`, 유튜브 `youtube.com/shorts/YR77iUcJ7No`, 클립 `clip.naver.com/contents?mediaType=ALL&serviceType=CLIP&seedMediaId=1B24CE7F049544F6349F880AE4DB2F78ED65`, 카카오 `pf.kakao.com/_YRipj/115817796`, 블로그 `blog.naver.com/benji9999/224537842068`, 홈페이지 쇼츠 팝업 연동 완료)
 ---
 
 ## 📌 주간 업무 보고 공식 제목 규격
