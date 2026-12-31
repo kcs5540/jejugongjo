@@ -13,6 +13,7 @@ import {
   Sprout,
   Building2,
   HeartHandshake,
+  X,
 } from "lucide-react";
 import { SITE_CONFIG, type SectorKey } from "@/config/siteConfig";
 
@@ -45,6 +46,7 @@ export function HeroShortsSection({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(true);
   const [activeScene, setActiveScene] = useState<SectorKey>("residential");
+  const [showShortsModal, setShowShortsModal] = useState(false);
 
   const SCENE_INFO: Record<
     SectorKey,
@@ -256,21 +258,56 @@ export function HeroShortsSection({
                 })}
               </div>
 
-              <a
-                href="https://youtube.com/shorts/YR77iUcJ7No"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-amber-300/30 bg-amber-400/10 px-3.5 py-2.5 text-xs font-bold text-amber-200 transition hover:bg-amber-400/20"
+              <button
+                type="button"
+                onClick={() => setShowShortsModal(true)}
+                className="mt-3 flex w-full items-center justify-between gap-2 rounded-xl border border-amber-300/40 bg-amber-400/15 px-3.5 py-2.5 text-left text-xs font-bold text-amber-200 transition hover:bg-amber-400/25"
               >
                 <span className="truncate">
-                  🎬 [신규 쇼츠] 2027 선착순 980만 원 · 사전답사 2가지 핵심 보기
+                  🎬 [신규 쇼츠] 2027 선착순 980만 원 · 사전답사 2가지 바로 보기
                 </span>
                 <ChevronRight className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
-              </a>
+              </button>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Inline Shorts Video Modal */}
+      {showShortsModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          onClick={() => setShowShortsModal(false)}
+        >
+          <div
+            className="relative w-full max-w-[360px] overflow-hidden rounded-3xl border border-white/20 bg-black shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+              <span className="text-xs font-bold text-amber-300">
+                2027 선착순 980만 원 · 사전답사 안내 쇼츠
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowShortsModal(false)}
+                aria-label="영상 닫기"
+                className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="aspect-[9/16] w-full bg-black">
+              <iframe
+                src="https://www.youtube.com/embed/YR77iUcJ7No?autoplay=1&rel=0"
+                title="제주 히트펌프 980만 원 지원, 심사 없이 선착순입니다"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="h-full w-full border-0"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
